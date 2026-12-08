@@ -1,115 +1,189 @@
+HTML
 
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#10101c">
 <title>Ally AI Studio</title>
 <style>
-body {
-  margin: 0;
-  padding: 20px;
-  background: #151323;
-  color: white;
-  font-family: Arial, sans-serif;
+*{box-sizing:border-box}
+body{
+ margin:0;background:#10101c;color:#fff;
+ font-family:Arial,sans-serif;
 }
-.container {
-  max-width: 500px;
-  margin: auto;
+header{
+ padding:22px 18px;
+ background:#19192b;
+ border-bottom:1px solid #33334b;
 }
-h1 { color: #d7a5ff; }
-.card {
-  background: #25213a;
-  padding: 18px;
-  border-radius: 14px;
-  margin-top: 18px;
+h1{margin:0;color:#c5a4ff;font-size:25px}
+header p{color:#aaa;margin-bottom:0}
+main{padding:18px;max-width:650px;margin:auto}
+.card{
+ background:#1d1d30;padding:17px;
+ border-radius:15px;margin-bottom:15px;
+ border:1px solid #34344d;
 }
-input, textarea, button {
-  box-sizing: border-box;
-  width: 100%;
-  padding: 12px;
-  margin-top: 10px;
-  border: 0;
-  border-radius: 8px;
-  font-size: 16px;
+h2{font-size:19px;margin-top:0}
+input,textarea,button{
+ width:100%;padding:13px;margin:7px 0;
+ border-radius:9px;border:1px solid #45455f;
+ background:#292940;color:white;font-size:15px;
 }
-button {
-  background: #a66cff;
-  color: white;
-  font-weight: bold;
+button{
+ background:#8855d9;border:0;
+ font-weight:bold;cursor:pointer;
 }
-.character {
-  background: #302949;
-  padding: 12px;
-  border-radius: 8px;
-  margin-top: 10px;
+button:active{opacity:.7}
+.character{
+ padding:12px;background:#292940;
+ border-radius:10px;margin:10px 0;
 }
+.character button{margin-top:8px}
+#messages{
+ height:230px;overflow:auto;
+ background:#141421;padding:10px;
+ border-radius:10px;
+}
+.msg{padding:9px;margin:7px 0;
+ border-radius:9px;background:#292940}
+.me{background:#49316c;text-align:right}
+.small{color:#aaa;font-size:12px}
 </style>
 </head>
 <body>
-<div class="container">
-  <h1>✨ Ally AI Studio</h1>
-  <p>Your Personal AI Character Creator</p>
 
-  <div class="card">
-    <h2>Create Your Character</h2>
-    <input id="name" placeholder="Character name">
-    <input id="personality" placeholder="Personality">
-    <textarea id="bio" placeholder="Character description"></textarea>
-    <button onclick="saveCharacter()">Save Character</button>
-  </div>
+<header>
+<h1>✨ Ally AI Studio</h1>
+<p>Your Personal AI Character World</p>
+</header>
 
-  <div class="card">
-    <h2>My Characters</h2>
-    <div id="characters"></div>
-  </div>
+<main>
+
+<div class="card">
+<h2>🌸 Create Character</h2>
+<input id="name" placeholder="Character Name">
+<input id="personality" placeholder="Personality">
+<textarea id="description" placeholder="Character Description"></textarea>
+<input id="photo" placeholder="Image URL (optional)">
+<button onclick="createCharacter()">Create Character +</button>
 </div>
 
+<div class="card">
+<h2>💜 My Characters</h2>
+<div id="characters"></div>
+</div>
+
+<div class="card">
+<h2>💬 Character Chat</h2>
+<p id="chatname" class="small">Select a character first</p>
+<div id="messages"></div>
+<input id="message" placeholder="Write your message...">
+<button onclick="sendMessage()">Send Message ➤</button>
+</div>
+
+<p class="small">Ally AI Studio v1.0 | Personal Character Creator</p>
+</main>
+
 <script>
-function getCharacters() {
-  return JSON.parse(localStorage.getItem("allyCharacters") || "[]");
+let characters=JSON.parse(
+ localStorage.getItem("allyCharacters")||"[]"
+);
+let selected=-1;
+
+function save(){
+ localStorage.setItem(
+ "allyCharacters",JSON.stringify(characters)
+ );
 }
 
-function saveCharacter() {
-  const name = document.getElementById("name").value.trim();
-  const personality = document.getElementById("personality").value.trim();
-  const bio = document.getElementById("bio").value.trim();
+function createCharacter(){
+ let name=document.getElementById("name").value.trim();
+ let personality=document.getElementById("personality").value.trim();
+ let description=document.getElementById("description").value.trim();
+ let photo=document.getElementById("photo").value.trim();
 
-  if (!name) {
-    alert("Please enter a character name");
-    return;
-  }
+ if(!name){
+  alert("Please enter a character name!");
+  return;
+ }
 
-  const characters = getCharacters();
-  characters.push({name, personality, bio});
-  localStorage.setItem("allyCharacters", JSON.stringify(characters));
+ characters.push({name,personality,description,photo});
+ save();
+ render();
 
-  document.getElementById("name").value = "";
-  document.getElementById("personality").value = "";
-  document.getElementById("bio").value = "";
-  showCharacters();
-  alert("Character saved!");
+ document.getElementById("name").value="";
+ document.getElementById("personality").value="";
+ document.getElementById("description").value="";
+ document.getElementById("photo").value="";
+
+ alert("Character created successfully!");
 }
 
-function showCharacters() {
-  const box = document.getElementById("characters");
-  box.innerHTML = "";
-  getCharacters().forEach(character => {
-    const item = document.createElement("div");
-    item.className = "character";
+function render(){
+ let box=document.getElementById("characters");
+ box.innerHTML="";
 
-    const heading = document.createElement("h3");
-    heading.textContent = character.name;
+ characters.forEach((c,i)=>{
+  let div=document.createElement("div");
+  div.className="character";
 
-    const details = document.createElement("p");
-    details.textContent = character.personality + " — " + character.bio;
+  let title=document.createElement("b");
+  title.textContent="💜 "+c.name;
+  div.appendChild(title);
 
-    item.append(heading, details);
-    box.appendChild(item);
-  });
+  let info=document.createElement("p");
+  info.textContent=c.personality||"AI Character";
+  div.appendChild(info);
+
+  let btn=document.createElement("button");
+  btn.textContent="Chat with "+c.name;
+  btn.onclick=()=>selectCharacter(i);
+  div.appendChild(btn);
+
+  box.appendChild(div);
+ });
 }
 
-showCharacters();
+function selectCharacter(i){
+ selected=i;
+ document.getElementById("chatname").textContent=
+ "Chatting with "+characters[i].name;
+ document.getElementById("messages").innerHTML="";
+}
+
+function sendMessage(){
+ if(selected<0){
+  alert("Please select a character first!");
+  return;
+ }
+
+ let input=document.getElementById("message");
+ let msg=input.value.trim();
+ if(!msg)return;
+
+ addMessage("You: "+msg,"me");
+ input.value="";
+
+ let c=characters[selected];
+
+ setTimeout(()=>{
+  addMessage(c.name+": Hello! I'm happy to chat with you. Tell me more!","bot");
+ },500);
+}
+
+function addMessage(text,cls){
+ let div=document.createElement("div");
+ div.className="msg "+cls;
+ div.textContent=text;
+ let box=document.getElementById("messages");
+ box.appendChild(div);
+ box.scrollTop=box.scrollHeight;
+}
+
+render();
 </script>
 </body>
 </html>
