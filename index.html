@@ -325,7 +325,25 @@ player.src=URL.createObjectURL(m.data);
 player.controls=true;
 player.style.width="100%";
 
-div.append(title,player);
+let del=document.createElement("button");
+del.textContent="Delete";
+
+del.onclick=async()=>{
+if(!confirm("Delete this media?"))return;
+
+let db=mediaDB||await openMediaDB();
+
+let tx=db.transaction("media","readwrite");
+
+tx.objectStore("media").delete(m.id);
+
+tx.oncomplete=()=>{
+renderMedia();
+alert("Media deleted successfully!");
+};
+};
+
+div.append(title,player,del);
 box.appendChild(div);
 });
 };
