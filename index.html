@@ -145,7 +145,7 @@ if(!age||age<18){alert("Character must be 18+");return;}
 
 let photo="";
 if(file){
-if(file.size>1500000){
+if(file.size>5242880){
 alert("ছবিটি 1.5 MB-এর নিচে রাখো।");
 return;
 }
@@ -247,7 +247,7 @@ box.appendChild(p);
 function addMedia(){
 let file=document.getElementById("mediaFile").files[0];
 if(!file)return alert("Select a file first");
-if(file.size>1500000)return alert("Media file must be below 1.5 MB");
+if(file.size>5242880)return alert("Media file must be below 1.5 MB");
 let reader=new FileReader();
 reader.onload=()=>{
 media.push({
