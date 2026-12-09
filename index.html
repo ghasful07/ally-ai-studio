@@ -317,7 +317,7 @@ let request=db.transaction("media","readonly")
 .objectStore("media").getAll();
 
 request.onsuccess=()=>{
- let search=document.getElementById("mediaSearch").value.toLowerCase();
+let search=(document.getElementById("mediaSearch")?.value||"").toLowerCase().trim();
 
 let results=request.result.filter(m=>
 m.name.toLowerCase().includes(search)
