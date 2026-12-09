@@ -345,7 +345,8 @@ alert("Media deleted successfully!");
 };
 let rename=document.createElement("button");
 rename.textContent="Rename";
-
+rename.style.display="inline-block";
+rename.style.margin="5px";
 rename.onclick=async()=>{
 let newName=prompt("Enter new media name:",m.name);
 if(newName===null)return;
