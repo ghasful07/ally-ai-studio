@@ -282,6 +282,7 @@ let db=mediaDB||await openMediaDB();
 let transaction=db.transaction("media","readwrite");
 
 transaction.objectStore("media").add({
+id:Date.now().toString()+Math.random().toString(36).slice(2),
 name:document.getElementById("mediaTitle").value||file.name,
 type:file.type,
 data:file
