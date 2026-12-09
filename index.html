@@ -100,7 +100,7 @@ small{color:#aeb8ce}
 <section id="media" class="hidden">
 <h2>Audio & Video Studio</h2>
 <input id="mediaTitle" placeholder="Media Name">
-<<input id="mediaFile" type="file" accept="audio/*,video/*" onchange="console.log(this.files[0])">
+<input id="mediaFile" type="file" accept="audio/*,video/*" onchange="console.log(this.files[0])">
 <button onclick="addMedia()">Add Media</button>
 <div id="mediaList"></div>
 </section>
@@ -244,41 +244,99 @@ box.appendChild(p);
 });
 }
 
-function addMedia(){
-let file=document.getElementById("mediaFile").files[0];
-if(!file)return alert("Select a file first");
-let limit = file.type.startsWith("video/") ? 30*1024*1024 :
-            file.type.startsWith("audio/") ? 10*1024*1024 : 5*1024*1024;
 
-if(file.size > limit) return alert("File size limit exceeded!");
-let reader=new FileReader();
-reader.onload=()=>{
-media.push({
-name:document.getElementById("mediaTitle").value||file.name,
-type:file.type,
-data:reader.result
-});
-save();renderMedia();
+let mediaDB;
+
+function openMediaDB(){
+return new Promise((resolve,reject)=>{
+let request=indexedDB.open("AllyMediaDB",1);
+
+request.onupgradeneeded=()=>{
+let db=request.result;
+if(!db.objectStoreNames.contains("media")){
+db.createObjectStore("media",{keyPath:"id",autoIncrement:true});
+}
 };
-reader.readAsDataURL(file);
+
+request.onsuccess=()=>{
+mediaDB=request.result;
+resolve(mediaDB);
+};
+
+request.onerror=()=>reject(request.error);
+});
 }
 
-function renderMedia(){
+async function addMedia(){
+try{
+let file=document.getElementById("mediaFile").files[0];
+if(!file)return alert("Select a file first");
+
+let limit=file.type.startsWith("video/")?100*1024*1024:
+file.type.startsWith("audio/")?50*1024*1024:5*1024*1024;
+
+if(file.size>limit)return alert("File size limit exceeded!");
+
+let db=mediaDB||await openMediaDB();
+
+let transaction=db.transaction("media","readwrite");
+
+transaction.objectStore("media").add({
+name:document.getElementById("mediaTitle").value||file.name,
+type:file.type,
+data:file
+});
+
+transaction.oncomplete=()=>{
+document.getElementById("mediaTitle").value="";
+document.getElementById("mediaFile").value="";
+renderMedia();
+alert("Media saved successfully!");
+};
+
+transaction.onerror=()=>alert("Media save failed!");
+}catch(e){
+alert("Error: "+e.message);
+}
+}
+
+async function renderMedia(){
 let box=document.getElementById("mediaList");
 box.innerHTML="";
-media.forEach(m=>{
+
+let db=mediaDB||await openMediaDB();
+let request=db.transaction("media","readonly")
+.objectStore("media").getAll();
+
+request.onsuccess=()=>{
+request.result.forEach(m=>{
 let div=document.createElement("div");
 div.className="card";
+
 let title=document.createElement("p");
 title.textContent=m.name;
-let player=document.createElement(m.type.startsWith("video/")?"video":"audio");
-player.src=m.data;
+
+let player=document.createElement(
+m.type.startsWith("video/")?"video":"audio"
+);
+
+player.src=URL.createObjectURL(m.data);
 player.controls=true;
 player.style.width="100%";
+
 div.append(title,player);
 box.appendChild(div);
 });
+};
 }
+}
+
+load();
+</script>
+</body>
+</html>
+
+
 
 load();
 </script>
