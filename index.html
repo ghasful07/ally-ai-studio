@@ -100,7 +100,7 @@ small{color:#aeb8ce}
 <section id="media" class="hidden">
 <h2>Audio & Video Studio</h2>
 <input id="mediaTitle" placeholder="Media Name">
-<input id="mediaFile" type="file" accept="audio/*,video/*">
+<<input id="mediaFile" type="file" accept="audio/*,video/*" onchange="console.log(this.files[0])">
 <button onclick="addMedia()">Add Media</button>
 <div id="mediaList"></div>
 </section>
