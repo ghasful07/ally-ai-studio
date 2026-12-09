@@ -343,8 +343,27 @@ renderMedia();
 alert("Media deleted successfully!");
 };
 };
+let rename=document.createElement("button");
+rename.textContent="Rename";
 
-div.append(title,player,del);
+rename.onclick=async()=>{
+let newName=prompt("Enter new media name:",m.name);
+if(newName===null)return;
+
+newName=newName.trim();
+if(!newName)return alert("Name cannot be empty!");
+
+let db=mediaDB||await openMediaDB();
+let tx=db.transaction("media","readwrite");
+
+tx.objectStore("media").put({...m,name:newName});
+
+tx.oncomplete=()=>{
+renderMedia();
+alert("Media renamed successfully!");
+};
+};
+div.append(title,player,rename,del);
 box.appendChild(div);
 });
 };
