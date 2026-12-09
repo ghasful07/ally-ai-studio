@@ -300,6 +300,7 @@ alert("Error: "+e.message);
 }
 }
 
+
 async function renderMedia(){
 let box=document.getElementById("mediaList");
 box.innerHTML="";
@@ -329,16 +330,13 @@ box.appendChild(div);
 });
 };
 }
-}
 
-load();
-</script>
-</body>
-</html>
-
-
-
-load();
+openMediaDB().then(()=>{
+console.log("Ally Media Database Ready!");
+}).catch(error=>{
+console.error("Database Error:",error);
+});
+ load();
 </script>
 </body>
 </html>
