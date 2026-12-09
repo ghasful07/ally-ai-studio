@@ -102,6 +102,12 @@ small{color:#aeb8ce}
 <input id="mediaTitle" placeholder="Media Name">
 <input id="mediaFile" type="file" accept="audio/*,video/*" onchange="console.log(this.files[0])">
 <button onclick="addMedia()">Add Media</button>
+ <input
+id="mediaSearch"
+type="text"
+placeholder="Search your media..."
+oninput="renderMedia()"
+>
 <div id="mediaList"></div>
 </section>
 
@@ -311,7 +317,12 @@ let request=db.transaction("media","readonly")
 .objectStore("media").getAll();
 
 request.onsuccess=()=>{
-request.result.forEach(m=>{
+ let search=document.getElementById("mediaSearch").value.toLowerCase();
+
+let results=request.result.filter(m=>
+m.name.toLowerCase().includes(search)
+);
+results.forEach(m=>{
 let div=document.createElement("div");
 div.className="card";
 
