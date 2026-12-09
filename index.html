@@ -124,7 +124,8 @@ function createCharacter(){
  let name=document.getElementById("name").value.trim();
  let personality=document.getElementById("personality").value.trim();
  let description=document.getElementById("description").value.trim();
- let photo=document.getElementById("photo").value.trim();
+ let let photoInput=document.getElementById("characterPhoto");
+let photo=photoInput.files[0] ? URL.createObjectURL(photoInput.files[0]) : "";;
 
  if(!name){
   alert("Please enter a character name!");
@@ -139,6 +140,8 @@ function createCharacter(){
  document.getElementById("personality").value="";
  document.getElementById("description").value="";
  document.getElementById("photo").value="";
+ document.getElementById("characterPhoto").value="";
+document.getElementById("photoPreview").style.display="none";
 
  alert("Character created successfully!");
 }
