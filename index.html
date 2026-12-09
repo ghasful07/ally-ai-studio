@@ -308,13 +308,16 @@ alert("Error: "+e.message);
 }
 
 
+
 async function renderMedia(){
 let box=document.getElementById("mediaList");
 box.innerHTML="";
 
+try{
 let db=mediaDB||await openMediaDB();
-let request=db.transaction("media","readonly")
-.objectStore("media").getAll();
+
+let tx=db.transaction("media","readonly");
+let request=tx.objectStore("media").getAll();
 
 request.onsuccess=()=>{
 let search=(document.getElementById("mediaSearch")?.value||"").toLowerCase().trim();
@@ -324,6 +327,12 @@ String(m.name||"").toLowerCase().includes(search)
 );
 
 box.innerHTML="";
+
+if(results.length===0){
+box.innerHTML="<p>No media files found!</p>";
+return;
+}
+
 results.forEach(m=>{
 let div=document.createElement("div");
 div.className="card";
@@ -339,37 +348,17 @@ player.src=URL.createObjectURL(m.data);
 player.controls=true;
 player.style.width="100%";
 
-let del=document.createElement("button");
-del.textContent="Delete";
-
-del.onclick=async()=>{
-if(!confirm("Delete this media?"))return;
-
-let db=mediaDB||await openMediaDB();
-
-let tx=db.transaction("media","readwrite");
-
-tx.objectStore("media").delete(m.id);
-
-tx.oncomplete=()=>{
-renderMedia();
-alert("Media deleted successfully!");
-};
-};
 let rename=document.createElement("button");
 rename.textContent="Rename";
-rename.style.display="inline-block";
-rename.style.margin="5px";
+
 rename.onclick=async()=>{
 let newName=prompt("Enter new media name:",m.name);
 if(newName===null)return;
-
 newName=newName.trim();
 if(!newName)return alert("Name cannot be empty!");
 
 let db=mediaDB||await openMediaDB();
 let tx=db.transaction("media","readwrite");
-
 tx.objectStore("media").put({...m,name:newName});
 
 tx.oncomplete=()=>{
@@ -377,17 +366,38 @@ renderMedia();
 alert("Media renamed successfully!");
 };
 };
+
+let del=document.createElement("button");
+del.textContent="Delete";
+
+del.onclick=async()=>{
+if(!confirm("Delete this media?"))return;
+
+let db=mediaDB||await openMediaDB();
+let tx=db.transaction("media","readwrite");
+tx.objectStore("media").delete(m.id);
+
+tx.oncomplete=()=>{
+renderMedia();
+alert("Media deleted successfully!");
+};
+};
+
 div.append(title,player,rename,del);
 box.appendChild(div);
 });
 };
+
+request.onerror=()=>{
+box.innerHTML="<p>Error loading media!</p>";
+};
+
+}catch(error){
+console.error(error);
+box.innerHTML="<p>Database error!</p>";
+}
 }
 
-openMediaDB().then(()=>{
-console.log("Ally Media Database Ready!");
-}).catch(error=>{
-console.error("Database Error:",error);
-});
  load();
 </script>
 </body>
