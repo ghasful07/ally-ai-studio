@@ -247,7 +247,10 @@ box.appendChild(p);
 function addMedia(){
 let file=document.getElementById("mediaFile").files[0];
 if(!file)return alert("Select a file first");
-if(file.size>5242880)return alert("Media file must be below 1.5 MB");
+let limit = file.type.startsWith("video/") ? 30*1024*1024 :
+            file.type.startsWith("audio/") ? 10*1024*1024 : 5*1024*1024;
+
+if(file.size > limit) return alert("File size limit exceeded!");
 let reader=new FileReader();
 reader.onload=()=>{
 media.push({
