@@ -1,213 +1,283 @@
-HTML
 
 <!DOCTYPE html>
-<html lang="en">
+<html lang="bn">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#10101c">
-<title>Ally AI Studio</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ally AI Character Studio</title>
 <style>
 *{box-sizing:border-box}
-body{
- margin:0;background:#10101c;color:#fff;
- font-family:Arial,sans-serif;
-}
-header{
- padding:22px 18px;
- background:#19192b;
- border-bottom:1px solid #33334b;
-}
-h1{margin:0;color:#c5a4ff;font-size:25px}
-header p{color:#aaa;margin-bottom:0}
-main{padding:18px;max-width:650px;margin:auto}
-.card{
- background:#1d1d30;padding:17px;
- border-radius:15px;margin-bottom:15px;
- border:1px solid #34344d;
-}
-h2{font-size:19px;margin-top:0}
-input,textarea,button{
- width:100%;padding:13px;margin:7px 0;
- border-radius:9px;border:1px solid #45455f;
- background:#292940;color:white;font-size:15px;
-}
-button{
- background:#8855d9;border:0;
- font-weight:bold;cursor:pointer;
-}
-button:active{opacity:.7}
-.character{
- padding:12px;background:#292940;
- border-radius:10px;margin:10px 0;
-}
-.character button{margin-top:8px}
-#messages{
- height:230px;overflow:auto;
- background:#141421;padding:10px;
- border-radius:10px;
-}
-.msg{padding:9px;margin:7px 0;
- border-radius:9px;background:#292940}
-.me{background:#49316c;text-align:right}
-.small{color:#aaa;font-size:12px}
+body{margin:0;background:#0b1020;color:#f5f5fa;font-family:Arial,sans-serif;padding:16px}
+header{text-align:center;padding:20px;background:#151d31;border-radius:15px}
+h1{font-size:23px;color:#c4b5fd}
+nav{display:flex;gap:7px;flex-wrap:wrap;margin:15px 0}
+button{background:#8b5cf6;color:white;border:0;padding:11px;border-radius:9px;cursor:pointer}
+nav button{flex:1;min-width:90px}
+section{background:#151d31;padding:16px;border-radius:14px;margin:12px 0}
+input,select,textarea{width:100%;padding:12px;margin:7px 0 12px;background:#0b1020;color:white;border:1px solid #39445e;border-radius:8px}
+textarea{min-height:75px}
+label{color:#c4b5fd}
+.card{background:#202b43;padding:12px;border-radius:12px;margin:12px 0}
+.card img{width:100%;max-height:250px;object-fit:cover;border-radius:10px}
+.hidden{display:none}
+small{color:#aeb8ce}
 </style>
 </head>
- <body>
-<div class="photo-upload">
-  <h3>Character Profile Photo</h3>
-  <input type="file" id="characterPhoto" accept="image/*">
-  <img id="photoPreview" style="display:none;width:120px;height:120px;object-fit:cover;border-radius:50%;margin-top:10px;">
-</div>
-
-<script>
-document.getElementById('characterPhoto').addEventListener('change', function(event) {
-  const file = event.target.files[0];
-  if (file) {
-    const reader = new FileReader();
-    reader.onload = function(e) {
-      const preview = document.getElementById('photoPreview');
-      preview.src = e.target.result;
-      preview.style.display = 'block';
-    };
-    reader.readAsDataURL(file);
-  }
-});
-</script>
- 
+<body>
 
 <header>
-<h1>✨ Ally AI Studio</h1>
-<p>Your Personal AI Character World</p>
+<h1>✨ ALLY AI CHARACTER STUDIO</h1>
+<p>Private Character Creation Studio</p>
+<small>Realistic • 3D • Normal • Adult 18+</small>
 </header>
 
-<main>
+<nav>
+<button onclick="show('home')">Home</button>
+<button onclick="show('create')">Create</button>
+<button onclick="show('characters')">My Characters</button>
+<button onclick="show('chat')">Chat Notes</button>
+<button onclick="show('media')">Media</button>
+</nav>
 
-<div class="card">
-<h2>🌸 Create Character</h2>
+<section id="home">
+<h2>Welcome Creator ❤️</h2>
+<p>তোমার নিজের AI Character Studio-তে স্বাগতম।</p>
+<p>এখানে নিজের কাল্পনিক প্রাপ্তবয়স্ক চরিত্র তৈরি ও সংরক্ষণ করতে পারবে।</p>
+</section>
+
+<section id="create" class="hidden">
+<h2>Create New Character</h2>
+
+<label>Character Name</label>
 <input id="name" placeholder="Character Name">
-<input id="personality" placeholder="Personality">
-<textarea id="description" placeholder="Character Description"></textarea>
-<input id="photo" placeholder="Image URL (optional)">
-<button onclick="createCharacter()">Create Character +</button>
-</div>
 
-<div class="card">
-<h2>💜 My Characters</h2>
-<div id="characters"></div>
-</div>
+<label>Age (18+)</label>
+<input id="age" type="number" min="18" placeholder="Age">
 
-<div class="card">
-<h2>💬 Character Chat</h2>
-<p id="chatname" class="small">Select a character first</p>
-<div id="messages"></div>
-<input id="message" placeholder="Write your message...">
-<button onclick="sendMessage()">Send Message ➤</button>
-</div>
+<label>Design Style</label>
+<select id="style">
+<option>Realistic</option>
+<option>3D</option>
+<option>Realistic + 3D</option>
+</select>
 
-<p class="small">Ally AI Studio v1.0 | Personal Character Creator</p>
-</main>
+<label>Content Type</label>
+<select id="type">
+<option>Normal</option>
+<option>Adult 18+</option>
+<option>Normal + Adult</option>
+</select>
+
+<label>Character Photo</label>
+<input id="photo" type="file" accept="image/*">
+
+<label>Personality</label>
+<textarea id="personality" placeholder="Character personality"></textarea>
+
+<label>Appearance</label>
+<textarea id="appearance" placeholder="Face, hair, eyes, body style"></textarea>
+
+<label>Outfit</label>
+<textarea id="outfit" placeholder="Clothing and fashion"></textarea>
+
+<button onclick="createCharacter()">Save Character</button>
+</section>
+
+<section id="characters" class="hidden">
+<h2>My Characters</h2>
+<div id="list"></div>
+</section>
+
+<section id="chat" class="hidden">
+<h2>Character Chat Notes</h2>
+<select id="chatCharacter"></select>
+<textarea id="chatText" placeholder="Write conversation notes"></textarea>
+<button onclick="saveNote()">Save Note</button>
+<div id="notes"></div>
+<small>এটি আপাতত নোট সিস্টেম, AI Chat পরবর্তী সংস্করণে যুক্ত হবে।</small>
+</section>
+
+<section id="media" class="hidden">
+<h2>Audio & Video Studio</h2>
+<input id="mediaTitle" placeholder="Media Name">
+<input id="mediaFile" type="file" accept="audio/*,video/*">
+<button onclick="addMedia()">Add Media</button>
+<div id="mediaList"></div>
+</section>
 
 <script>
-let characters=JSON.parse(
- localStorage.getItem("allyCharacters")||"[]"
-);
-let selected=-1;
+let characters=[];
+let notes=[];
+let media=[];
 
-function save(){
- localStorage.setItem(
- "allyCharacters",JSON.stringify(characters)
- );
+function load(){
+try{
+characters=JSON.parse(localStorage.getItem("allyCharacters")||"[]");
+notes=JSON.parse(localStorage.getItem("allyNotes")||"[]");
+media=JSON.parse(localStorage.getItem("allyMedia")||"[]");
+}catch(e){
+characters=[];notes=[];media=[];
+}
+render();
 }
 
-function createCharacter(){
- let name=document.getElementById("name").value.trim();
- let personality=document.getElementById("personality").value.trim();
- let description=document.getElementById("description").value.trim();
- let let photoInput=document.getElementById("characterPhoto");
-let photo=photoInput.files[0] ? URL.createObjectURL(photoInput.files[0]) : "";;
+function save(){
+localStorage.setItem("allyCharacters",JSON.stringify(characters));
+localStorage.setItem("allyNotes",JSON.stringify(notes));
+localStorage.setItem("allyMedia",JSON.stringify(media));
+}
 
- if(!name){
-  alert("Please enter a character name!");
-  return;
- }
+function show(id){
+document.querySelectorAll("section").forEach(s=>s.classList.add("hidden"));
+document.getElementById(id).classList.remove("hidden");
+if(id==="characters")render();
+if(id==="chat")renderNotes();
+if(id==="media")renderMedia();
+}
 
- characters.push({name,personality,description,photo});
- save();
- render();
+async function createCharacter(){
+let name=document.getElementById("name").value.trim();
+let age=Number(document.getElementById("age").value);
+let file=document.getElementById("photo").files[0];
 
- document.getElementById("name").value="";
- document.getElementById("personality").value="";
- document.getElementById("description").value="";
- document.getElementById("photo").value="";
- document.getElementById("characterPhoto").value="";
-document.getElementById("photoPreview").style.display="none";
+if(!name){alert("Enter character name");return;}
+if(!age||age<18){alert("Character must be 18+");return;}
 
- alert("Character created successfully!");
+let photo="";
+if(file){
+if(file.size>1500000){
+alert("ছবিটি 1.5 MB-এর নিচে রাখো।");
+return;
+}
+photo=await new Promise(resolve=>{
+let reader=new FileReader();
+reader.onload=()=>resolve(reader.result);
+reader.readAsDataURL(file);
+});
+}
+
+characters.push({
+id:Date.now(),
+name,
+age,
+style:document.getElementById("style").value,
+type:document.getElementById("type").value,
+photo,
+personality:document.getElementById("personality").value,
+appearance:document.getElementById("appearance").value,
+outfit:document.getElementById("outfit").value
+});
+
+save();
+document.getElementById("name").value="";
+document.getElementById("age").value="";
+document.getElementById("photo").value="";
+document.getElementById("personality").value="";
+document.getElementById("appearance").value="";
+document.getElementById("outfit").value="";
+
+alert("Character created successfully!");
+show("characters");
 }
 
 function render(){
- let box=document.getElementById("characters");
- box.innerHTML="";
+let box=document.getElementById("list");
+box.innerHTML="";
+let select=document.getElementById("chatCharacter");
+select.innerHTML="";
 
- characters.forEach((c,i)=>{
-  let div=document.createElement("div");
-  div.className="character";
+characters.forEach((c,i)=>{
+let card=document.createElement("div");
+card.className="card";
+card.innerHTML=`
+<h3>${escapeHTML(c.name)}</h3>
+<img src="${c.photo||'data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22300%22 height=%22200%22%3E%3Crect width=%22100%25%22 height=%22100%25%22 fill=%22%23202b43%22/%3E%3C/svg%3E'}" alt="Character">
+<p>Age: ${c.age}+</p>
+<p>${escapeHTML(c.style)} | ${escapeHTML(c.type)}</p>
+<p>Personality: ${escapeHTML(c.personality)}</p>
+<p>Appearance: ${escapeHTML(c.appearance)}</p>
+<p>Outfit: ${escapeHTML(c.outfit)}</p>
+<button onclick="deleteCharacter(${i})">Delete</button>`;
+box.appendChild(card);
 
-  let title=document.createElement("b");
-  title.textContent="💜 "+c.name;
-  div.appendChild(title);
-
-  let info=document.createElement("p");
-  info.textContent=c.personality||"AI Character";
-  div.appendChild(info);
-
-  let btn=document.createElement("button");
-  btn.textContent="Chat with "+c.name;
-  btn.onclick=()=>selectCharacter(i);
-  div.appendChild(btn);
-
-  box.appendChild(div);
- });
+let option=document.createElement("option");
+option.value=c.id;
+option.textContent=c.name;
+select.appendChild(option);
+});
 }
 
-function selectCharacter(i){
- selected=i;
- document.getElementById("chatname").textContent=
- "Chatting with "+characters[i].name;
- document.getElementById("messages").innerHTML="";
+function escapeHTML(s){
+return String(s||"").replace(/[&<>"']/g,m=>({
+"&":"&amp;","<":"&lt;",">":"&gt;",
+'"':"&quot;","'":"&#39;"
+}[m]));
 }
 
-function sendMessage(){
- if(selected<0){
-  alert("Please select a character first!");
-  return;
- }
-
- let input=document.getElementById("message");
- let msg=input.value.trim();
- if(!msg)return;
-
- addMessage("You: "+msg,"me");
- input.value="";
-
- let c=characters[selected];
-
- setTimeout(()=>{
-  addMessage(c.name+": Hello! I'm happy to chat with you. Tell me more!","bot");
- },500);
+function deleteCharacter(i){
+if(confirm("Delete this character?")){
+characters.splice(i,1);
+save();render();
+}
 }
 
-function addMessage(text,cls){
- let div=document.createElement("div");
- div.className="msg "+cls;
- div.textContent=text;
- let box=document.getElementById("messages");
- box.appendChild(div);
- box.scrollTop=box.scrollHeight;
+function saveNote(){
+let text=document.getElementById("chatText").value.trim();
+if(!text)return alert("Write a note first");
+notes.push({
+character:document.getElementById("chatCharacter").value,
+text
+});
+save();
+document.getElementById("chatText").value="";
+renderNotes();
 }
 
-render();
+function renderNotes(){
+let box=document.getElementById("notes");
+box.innerHTML="";
+notes.forEach(n=>{
+let p=document.createElement("p");
+p.className="card";
+p.textContent=n.text;
+box.appendChild(p);
+});
+}
+
+function addMedia(){
+let file=document.getElementById("mediaFile").files[0];
+if(!file)return alert("Select a file first");
+if(file.size>1500000)return alert("Media file must be below 1.5 MB");
+let reader=new FileReader();
+reader.onload=()=>{
+media.push({
+name:document.getElementById("mediaTitle").value||file.name,
+type:file.type,
+data:reader.result
+});
+save();renderMedia();
+};
+reader.readAsDataURL(file);
+}
+
+function renderMedia(){
+let box=document.getElementById("mediaList");
+box.innerHTML="";
+media.forEach(m=>{
+let div=document.createElement("div");
+div.className="card";
+let title=document.createElement("p");
+title.textContent=m.name;
+let player=document.createElement(m.type.startsWith("video/")?"video":"audio");
+player.src=m.data;
+player.controls=true;
+player.style.width="100%";
+div.append(title,player);
+box.appendChild(div);
+});
+}
+
+load();
 </script>
 </body>
 </html>
