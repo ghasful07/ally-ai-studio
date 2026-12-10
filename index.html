@@ -415,6 +415,15 @@ oninput="renderGallery()"
 <option value="#2463a6">Blue</option>
 <option value="#228b22">Green</option>
 </select>
+ <label>Character Height</label>
+<input
+id="characterHeightSlider"
+type="range"
+min="0.8"
+max="1.3"
+step="0.05"
+value="1"
+>
 <button onclick="createCharacter()">Save Character</button>
 </section>
 
@@ -769,7 +778,17 @@ light.position.set(3,5,5);
 threeScene.add(light);
 
 /* Character Body */
-let selectedBodyType = document.getElementById("bodyType")?.value || "Average";
+let characterHeight = 1;
+
+if(selectedBodyType === "Slim") characterHeight = 1.05;
+if(selectedBodyType === "Athletic") characterHeight = 1.02;
+if(selectedBodyType === "Curvy") characterHeight = 0.98;
+if(selectedBodyType === "Muscular") characterHeight = 1.03;
+ let heightSlider = document.getElementById("characterHeightSlider");
+
+if(heightSlider){
+    characterHeight = Number(heightSlider.value);
+}
 threeCharacter = new THREE.Group();
 
 let selectedSkinColor = document.getElementById("threeSkinColor")?.value || "#d9a078";
@@ -898,7 +917,13 @@ if(selectedHairStyle !== "Bald"){
         }
     }
 }
-
+threeCharacter.scale.y = characterHeight;
+ if(heightSlider){
+    heightSlider.oninput = function(){
+        characterHeight = Number(this.value);
+        threeCharacter.scale.y = characterHeight;
+    };
+}
 threeScene.add(threeCharacter);
 
 threeRotation = 0;
