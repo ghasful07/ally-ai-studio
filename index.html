@@ -481,6 +481,9 @@ box.innerHTML=`
 <p>Personality: ${escapeHTML(c.personality)}</p>
 <p>Appearance: ${escapeHTML(c.appearance)}</p>
 <p>Outfit: ${escapeHTML(c.outfit)}</p>
+<button onclick="addGalleryCharacter(${i}); closeCharacterPopup();">
+❤️ Add to My Characters
+</button>
 `;
 
 document.getElementById("characterPopup").style.display="flex";
