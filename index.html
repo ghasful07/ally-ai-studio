@@ -383,7 +383,38 @@ oninput="renderGallery()"
 
 <label>Outfit</label>
 <textarea id="outfit" placeholder="Clothing and fashion"></textarea>
+<label>3D Hair Style</label>
+<select id="hairStyle">
+<option value="Short">Short Hair</option>
+<option value="Long">Long Hair</option>
+<option value="Curly">Curly Hair</option>
+<option value="Bald">Bald</option>
+</select>
 
+<label>3D Hair Color</label>
+<select id="threeHairColor">
+<option value="#21150f">Black</option>
+<option value="#654321">Brown</option>
+<option value="#d4af37">Blonde</option>
+<option value="#a52a2a">Red</option>
+</select>
+
+<label>3D Skin Color</label>
+<select id="threeSkinColor">
+<option value="#d9a078">Natural</option>
+<option value="#f1c27d">Light</option>
+<option value="#8d5524">Brown</option>
+<option value="#5c3830">Dark Brown</option>
+</select>
+ <label>3D Outfit Color</label>
+<select id="threeOutfitColor">
+<option value="#8065ff">Purple</option>
+<option value="#111111">Black</option>
+<option value="#ffffff">White</option>
+<option value="#e63946">Red</option>
+<option value="#2463a6">Blue</option>
+<option value="#228b22">Green</option>
+</select>
 <button onclick="createCharacter()">Save Character</button>
 </section>
 
@@ -738,17 +769,21 @@ light.position.set(3,5,5);
 threeScene.add(light);
 
 /* Character Body */
-
+let selectedBodyType = document.getElementById("bodyType")?.value || "Average";
 threeCharacter = new THREE.Group();
 
+let selectedSkinColor = document.getElementById("threeSkinColor")?.value || "#d9a078";
+
 let skin = new THREE.MeshStandardMaterial({
-color:0xd9a078,
-roughness:0.7
+    color: selectedSkinColor,
+    roughness: 0.7
 });
 
+let selectedOutfitColor = document.getElementById("threeOutfitColor")?.value || "#8065ff";
+
 let clothes = new THREE.MeshStandardMaterial({
-color:0x8065ff,
-roughness:0.8
+    color: selectedOutfitColor,
+    roughness: 0.8
 });
 
 function part(geometry,material,x,y,z){
@@ -757,15 +792,112 @@ mesh.position.set(x,y,z);
 threeCharacter.add(mesh);
 }
 
-part(new THREE.SphereGeometry(0.48,32,32),skin,0,1.8,0);
+let headSize = selectedBodyType === "Muscular" ? 0.52 : 0.48;
 
-part(new THREE.CylinderGeometry(0.35,0.48,1.2,32),clothes,0,0.8,0);
+part(
+    new THREE.SphereGeometry(headSize,32,32),
+    skin,0,1.8,0
+);
+
+let bodyWidth = 1;
+
+if(selectedBodyType === "Slim") bodyWidth = 0.80;
+if(selectedBodyType === "Athletic") bodyWidth = 1.10;
+if(selectedBodyType === "Curvy") bodyWidth = 1.20;
+if(selectedBodyType === "Muscular") bodyWidth = 1.30;
+
+let bodyGeometry = new THREE.CylinderGeometry(
+    0.35 * bodyWidth,
+    0.48 * bodyWidth,
+    1.2,
+    32
+);
+
+part(bodyGeometry,clothes,0,0.8,0);
 
 part(new THREE.CylinderGeometry(0.12,0.15,1.1,16),skin,-0.55,0.8,0);
 part(new THREE.CylinderGeometry(0.12,0.15,1.1,16),skin,0.55,0.8,0);
 
 part(new THREE.CylinderGeometry(0.14,0.17,1.2,16),clothes,-0.22,-0.4,0);
 part(new THREE.CylinderGeometry(0.14,0.17,1.2,16),clothes,0.22,-0.4,0);
+
+/* FACE DETAILS */
+
+let eyeWhite = new THREE.MeshStandardMaterial({
+color:0xffffff
+});
+
+let selectedEyeColor = document.getElementById("eyes")?.value || "Brown";
+
+let iris = new THREE.MeshStandardMaterial({
+    color: selectedEyeColor
+});
+let black = new THREE.MeshStandardMaterial({
+color:0x111111
+});
+
+let hairMaterial = new THREE.MeshStandardMaterial({
+let selectedHairStyle = document.getElementById("hairStyle")?.value || "Short";
+let selectedHairColor = document.getElementById("threeHairColor")?.value || "#21150f";
+
+let hairMaterial = new THREE.MeshStandardMaterial({
+    color: selectedHairColor
+});
+
+/* Eyes */
+
+part(new THREE.SphereGeometry(0.09,20,20),eyeWhite,-0.18,1.88,0.40);
+part(new THREE.SphereGeometry(0.09,20,20),eyeWhite,0.18,1.88,0.40);
+
+part(new THREE.SphereGeometry(0.045,16,16),iris,-0.18,1.88,0.48);
+part(new THREE.SphereGeometry(0.045,16,16),iris,0.18,1.88,0.48);
+
+part(new THREE.SphereGeometry(0.022,12,12),black,-0.18,1.88,0.515);
+part(new THREE.SphereGeometry(0.022,12,12),black,0.18,1.88,0.515);
+
+/* Nose */
+
+part(new THREE.SphereGeometry(0.075,16,16),skin,0,1.68,0.48);
+
+/* Mouth */
+
+let mouthMaterial = new THREE.MeshStandardMaterial({
+color:0x8b3545
+});
+
+part(new THREE.BoxGeometry(0.19,0.035,0.035),mouthMaterial,0,1.57,0.43);
+
+/* Ears */
+
+part(new THREE.SphereGeometry(0.10,16,16),skin,-0.46,1.75,0);
+part(new THREE.SphereGeometry(0.10,16,16),skin,0.46,1.75,0);
+
+/* Hair Cap */
+
+/* HAIR STYLE */
+if(selectedHairStyle !== "Bald"){
+
+    // Hair Cap
+    part(
+        new THREE.SphereGeometry(0.49,32,20,0,Math.PI*2,0,Math.PI/2),
+        hairMaterial,0,1.98,0
+    );
+
+    // Long Hair
+    if(selectedHairStyle === "Long"){
+        part(new THREE.CylinderGeometry(0.12,0.12,0.9,16),hairMaterial,-0.42,1.45,0);
+        part(new THREE.CylinderGeometry(0.12,0.12,0.9,16),hairMaterial,0.42,1.45,0);
+    }
+
+    // Curly Hair
+    if(selectedHairStyle === "Curly"){
+        for(let i=0;i<9;i++){
+            let x = (i%3-1)*0.25;
+            let z = Math.floor(i/3)*0.18-0.18;
+            part(new THREE.SphereGeometry(0.17,16,16),hairMaterial,x,2.12,z);
+        }
+    }
+}
 
 threeScene.add(threeCharacter);
 
