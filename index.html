@@ -468,6 +468,27 @@ oninput="renderMedia()"
 
 <div class="viewer-controls">
 
+<div class="viewer-controls">
+<button onclick="toggleAutoRotate()" id="autoRotateBtn">
+🔄 Auto Rotate: OFF
+</button>
+<button onclick="reset3DView()">
+🎯 Reset View
+</button>
+</div>
+
+<div class="viewer-controls">
+<button onclick="set3DView('front')">
+Front View
+</button>
+<button onclick="set3DView('side')">
+Side View
+</button>
+<button onclick="set3DView('back')">
+Back View
+</button>
+</div>
+
 <button onclick="rotate3D(-1)">
 ↶ Rotate Left
 </button>
