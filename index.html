@@ -40,7 +40,12 @@ justify-content:center;
 .character-avatar{
 font-size:90px;
 }
-
+.character-photo{
+width:100%;
+height:100%;
+object-fit:cover;
+display:block;
+}
 .character-info{
 padding:18px;
 color:white;
@@ -64,6 +69,25 @@ border-radius:10px;
 background:#8065ff;
 color:white;
 font-weight:bold;
+}
+#galleryList{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+gap:20px;
+padding:10px;
+}
+
+.character-card{
+width:100%;
+transition:transform 0.3s ease;
+}
+
+.character-card:hover{
+transform:translateY(-5px);
+}
+
+.character-image{
+height:260px;
 }
 </style>
 </head>
@@ -99,9 +123,57 @@ font-weight:bold;
 
 <label>Character Name</label>
 <input id="name" placeholder="Character Name">
+<label>Character Age</label>
+<input id="age" type="number" min="18" max="99" placeholder="Age (18+)">
 
-<label>Age (18+)</label>
-<input id="age" type="number" min="18" placeholder="Age">
+<label>Hair Color</label>
+<select id="hair">
+<option>Black</option>
+<option>Brown</option>
+<option>Blonde</option>
+<option>Red</option>
+<option>White</option>
+</select>
+
+<label>Eye Color</label>
+<select id="eyes">
+<option>Brown</option>
+<option>Blue</option>
+<option>Green</option>
+<option>Black</option>
+<option>Grey</option>
+</select>
+<label>Body Type</label>
+<select id="bodyType">
+<option>Slim</option>
+<option>Athletic</option>
+<option>Curvy</option>
+<option>Average</option>
+<option>Muscular</option>
+</select>
+
+<label>Outfit Style</label>
+<select id="outfitStyle">
+<option>Casual</option>
+<option>Elegant</option>
+<option>Formal</option>
+<option>Party Wear</option>
+<option>Traditional</option>
+<option>Custom Outfit</option>
+</select> 
+<label>Personality</label>
+<select id="personality">
+<option>Friendly</option>
+<option>Romantic</option>
+<option>Confident</option>
+<option>Intelligent</option>
+<option>Funny</option>
+<option>Shy</option>
+<option>Caring</option>
+</select>
+
+<label>Character Appearance</label>
+<textarea id="characterDescription" placeholder="Describe your character..."></textarea> 
 
 <label>Design Style</label>
 <select id="style">
@@ -119,12 +191,6 @@ font-weight:bold;
 
 <label>Character Photo</label>
 <input id="photo" type="file" accept="image/*">
-
-<label>Personality</label>
-<textarea id="personality" placeholder="Character personality"></textarea>
-
-<label>Appearance</label>
-<textarea id="appearance" placeholder="Face, hair, eyes, body style"></textarea>
 
 <label>Outfit</label>
 <textarea id="outfit" placeholder="Clothing and fashion"></textarea>
@@ -169,7 +235,8 @@ age:25,
 style:"Realistic 3D",
 personality:"Friendly, caring and intelligent",
 appearance:"Long brown hair, brown eyes",
-outfit:"Modern fashion"
+outfit:"Modern fashion",
+photo:"" 
 },
 {
 name:"Alex",
@@ -220,6 +287,10 @@ if(id==="media")renderMedia();
 async function createCharacter(){
 let name=document.getElementById("name").value.trim();
 let age=Number(document.getElementById("age").value);
+document.getElementById("hair").selectedIndex=0;
+document.getElementById("eyes").selectedIndex=0;
+document.getElementById("bodyType").selectedIndex=0;
+document.getElementById("outfitStyle").selectedIndex=0; 
 let file=document.getElementById("photo").files[0];
 
 if(!name){alert("Enter character name");return;}
@@ -244,9 +315,13 @@ name,
 age,
 style:document.getElementById("style").value,
 type:document.getElementById("type").value,
+ hairColor:document.getElementById("hair").value,
+eyeColor:document.getElementById("eyes").value,
+bodyType:document.getElementById("bodyType").value,
+outfitStyle:document.getElementById("outfitStyle").value,
 photo,
 personality:document.getElementById("personality").value,
-appearance:document.getElementById("appearance").value,
+appearance:document.getElementById("characterDescription").value,
 outfit:document.getElementById("outfit").value
 });
 
@@ -255,7 +330,7 @@ document.getElementById("name").value="";
 document.getElementById("age").value="";
 document.getElementById("photo").value="";
 document.getElementById("personality").value="";
-document.getElementById("appearance").value="";
+document.getElementById("characterDescription").value="";
 document.getElementById("outfit").value="";
 
 alert("Character created successfully!");
@@ -272,7 +347,9 @@ card.className="card";
 card.innerHTML=`
 <div class="character-card">
 <div class="character-image">
-<div class="character-avatar">👤</div>
+${c.photo
+? `<img src="${escapeHTML(c.photo)}" class="character-photo">`
+: `<div class="character-avatar">👤</div>`}
 </div>
 <div class="character-info">
 <h3>${escapeHTML(c.name)}</h3>
