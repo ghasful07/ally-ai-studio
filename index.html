@@ -316,12 +316,13 @@ if(id==="media")renderMedia();
 async function createCharacter(){
 let name=document.getElementById("name").value.trim();
 let age=Number(document.getElementById("age").value);
+
+let file=document.getElementById("photo").files[0];
+ 
 document.getElementById("hair").selectedIndex=0;
 document.getElementById("eyes").selectedIndex=0;
 document.getElementById("bodyType").selectedIndex=0;
-document.getElementById("outfitStyle").selectedIndex=0; 
-let file=document.getElementById("photo").files[0];
-
+document.getElementById("outfitStyle").selectedIndex=0;
 if(!name){alert("Enter character name");return;}
 if(!age||age<18){alert("Character must be 18+");return;}
 
@@ -437,28 +438,34 @@ alert(c.name+" added to My Characters!");
 show("characters");
 }
 function render(){
+
+function render(){
 let box=document.getElementById("list");
 box.innerHTML="";
+
 let select=document.getElementById("chatCharacter");
 select.innerHTML="";
 
 characters.forEach((c,i)=>{
 let card=document.createElement("div");
 card.className="card character-profile-card";
+
 card.innerHTML=`
 <h3>${escapeHTML(c.name)}</h3>
 <img src="${c.photo||'data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22300%22 height=%22200%22%3E%3Crect width=%22100%25%22 height=%22100%25%22 fill=%22%23202b43%22/%3E%3C/svg%3E'}" alt="Character">
 <p>Age: ${c.age}+</p>
 <p>${escapeHTML(c.style)} | ${escapeHTML(c.type)}</p>
-<p>Hair Color: ${escapeHTML(c.hairColor)}</p>
-<p>Eye Color: ${escapeHTML(c.eyeColor)}</p>
-<p>Body Type: ${escapeHTML(c.bodyType)}</p>
-<p>Outfit Style: ${escapeHTML(c.outfitStyle)}</p>
+<p>Hair Color: ${escapeHTML(c.hairColor||"Not set")}</p>
+<p>Eye Color: ${escapeHTML(c.eyeColor||"Not set")}</p>
+<p>Body Type: ${escapeHTML(c.bodyType||"Not set")}</p>
+<p>Outfit Style: ${escapeHTML(c.outfitStyle||"Not set")}</p>
 <p>Personality: ${escapeHTML(c.personality)}</p>
 <p>Appearance: ${escapeHTML(c.appearance)}</p>
 <p>Outfit: ${escapeHTML(c.outfit)}</p>
 <button onclick="editCharacter(${i})">✏️ Edit</button>
 <button onclick="deleteCharacter(${i})">🗑️ Delete</button>
+`;
+
 box.appendChild(card);
 
 let option=document.createElement("option");
@@ -467,6 +474,7 @@ option.textContent=c.name;
 select.appendChild(option);
 });
 }
+
 
 function escapeHTML(s){
 return String(s||"").replace(/[&<>"']/g,m=>({
@@ -671,9 +679,6 @@ box.innerHTML="<p>Database error!</p>";
 
  load();
 </script>
- window.onerror = function(message, source, line){
-alert("Error: " + message + " Line: " + line);
-};
 </body>
 </html>
 
