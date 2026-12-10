@@ -36,6 +36,7 @@ small{color:#aeb8ce}
 <button onclick="show('create')">Create</button>
 <button onclick="show('characters')">My Characters</button>
 <button onclick="show('chat')">Chat Notes</button>
+<button onclick="show('gallery')">Character Gallery</button>
 <button onclick="show('media')">Media</button>
 </nav>
 
@@ -44,7 +45,11 @@ small{color:#aeb8ce}
 <p>তোমার নিজের AI Character Studio-তে স্বাগতম।</p>
 <p>এখানে নিজের কাল্পনিক প্রাপ্তবয়স্ক চরিত্র তৈরি ও সংরক্ষণ করতে পারবে।</p>
 </section>
-
+<section id="gallery" class="hidden">
+<h2>🌟 Ready-made Character Gallery</h2>
+<p>Choose your AI Character</p>
+<div id="galleryList"></div>
+</section>
 <section id="create" class="hidden">
 <h2>Create New Character</h2>
 
@@ -113,6 +118,32 @@ oninput="renderMedia()"
 
 <script>
 let characters=[];
+ let galleryCharacters=[
+{
+name:"Sophia",
+age:25,
+style:"Realistic 3D",
+personality:"Friendly, caring and intelligent",
+appearance:"Long brown hair, brown eyes",
+outfit:"Modern fashion"
+},
+{
+name:"Alex",
+age:28,
+style:"Realistic 3D",
+personality:"Confident, helpful and friendly",
+appearance:"Black hair, brown eyes",
+outfit:"Casual fashion"
+},
+{
+name:"Emma",
+age:24,
+style:"Realistic 3D",
+personality:"Creative, cheerful and kind",
+appearance:"Blonde hair, blue eyes",
+outfit:"Elegant fashion"
+}
+];
 let notes=[];
 let media=[];
 
@@ -136,6 +167,7 @@ localStorage.setItem("allyMedia",JSON.stringify(media));
 function show(id){
 document.querySelectorAll("section").forEach(s=>s.classList.add("hidden"));
 document.getElementById(id).classList.remove("hidden");
+ if(id==="gallery")renderGallery();
 if(id==="characters")render();
 if(id==="chat")renderNotes();
 if(id==="media")renderMedia();
@@ -185,7 +217,53 @@ document.getElementById("outfit").value="";
 alert("Character created successfully!");
 show("characters");
 }
+function renderGallery(){
+let box=document.getElementById("galleryList");
+box.innerHTML="";
 
+galleryCharacters.forEach((c,i)=>{
+let card=document.createElement("div");
+card.className="card";
+
+card.innerHTML=`
+<h3>${escapeHTML(c.name)}</h3>
+<p>Age: ${c.age}+</p>
+<p>${escapeHTML(c.style)}</p>
+<p>${escapeHTML(c.personality)}</p>
+<p>${escapeHTML(c.appearance)}</p>
+<p>${escapeHTML(c.outfit)}</p>
+<button onclick="addGalleryCharacter(${i})">
+Add to My Characters
+</button>
+`;
+
+box.appendChild(card);
+});
+}
+function addGalleryCharacter(i){
+let c=galleryCharacters[i];
+
+let newCharacter={
+id:Date.now(),
+name:c.name,
+age:c.age,
+style:c.style,
+type:"Normal",
+photo:"",
+personality:c.personality,
+appearance:c.appearance,
+outfit:c.outfit
+};
+
+characters.push(newCharacter);
+
+save();
+render();
+
+alert(c.name+" added to My Characters!");
+
+show("characters");
+}
 function render(){
 let box=document.getElementById("list");
 box.innerHTML="";
