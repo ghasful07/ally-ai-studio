@@ -186,6 +186,21 @@ background:#ef4444;
 <section id="gallery" class="hidden">
 <h2>🌟 Ready-made Character Gallery</h2>
 <p>Choose your AI Character</p>
+
+<input
+id="gallerySearch"
+type="text"
+placeholder="🔍 Search Character..."
+oninput="renderGallery()"
+>
+
+<select id="galleryFilter" onchange="renderGallery()">
+<option value="All">All Characters</option>
+<option value="Realistic 3D">Realistic 3D</option>
+<option value="Realistic">Realistic</option>
+<option value="3D">3D</option>
+</select>
+
 <div id="galleryList"></div>
 </section>
 <div id="characterPopup" class="popup-overlay">
@@ -435,7 +450,17 @@ function renderGallery(){
 let box=document.getElementById("galleryList");
 box.innerHTML="";
 
-galleryCharacters.forEach((c,i)=>{
+let search=document.getElementById("gallerySearch").value.toLowerCase().trim();
+let filter=document.getElementById("galleryFilter").value;
+
+let filteredCharacters=galleryCharacters.filter(c=>{
+let matchName=c.name.toLowerCase().includes(search);
+let matchStyle=filter==="All" || c.style===filter;
+return matchName && matchStyle;
+});
+
+filteredCharacters.forEach((c)=>{
+let i=galleryCharacters.indexOf(c);
 let card=document.createElement("div");
 card.className="card";
 
