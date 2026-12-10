@@ -1027,7 +1027,9 @@ function animate(){
 if(!threeRenderer)return;
 
 requestAnimationFrame(animate);
-
+if(autoRotate){
+    threeRotation += 0.01;
+}
 threeCharacter.rotation.y = threeRotation;
 
 threeCamera.position.z = 6/threeZoom;
