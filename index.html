@@ -159,6 +159,54 @@ width:100%;
 margin-top:15px;
 background:#ef4444;
 }
+ 
+/* Fullscreen Character Preview */
+
+.fullscreen-preview{
+display:none;
+position:fixed;
+inset:0;
+z-index:10000;
+background:#0b1020;
+color:white;
+overflow-y:auto;
+padding:18px;
+}
+
+.fullscreen-preview.active{
+display:block;
+}
+
+.fullscreen-preview img{
+width:100%;
+height:55vh;
+object-fit:contain;
+background:#151d31;
+border-radius:15px;
+}
+
+.preview-info{
+background:#151d31;
+padding:18px;
+border-radius:15px;
+margin-top:15px;
+}
+
+.preview-info p{
+margin:12px 0;
+color:#dce6f5;
+}
+
+.preview-actions{
+display:flex;
+gap:10px;
+margin-top:15px;
+}
+
+.preview-actions button{
+flex:1;
+}
+
 </style>
 </head>
 <body>
@@ -505,6 +553,52 @@ Add to My Characters
 box.appendChild(card);
 });
 }
+ 
+function openFullscreenPreview(i){
+
+let c = characters[i];
+
+if(!c){
+alert("Character not found!");
+return;
+}
+
+document.getElementById("fullscreenCharacterDetails").innerHTML = `
+
+<img src="${c.photo || 'https://placehold.co/600x700/202b43/ffffff?text=Character'}">
+
+<div class="preview-info">
+
+<h2>${escapeHTML(c.name)}</h2>
+
+<p><b>Age:</b> ${c.age}+</p>
+<p><b>Design:</b> ${escapeHTML(c.style)}</p>
+<p><b>Content:</b> ${escapeHTML(c.type)}</p>
+<p><b>Hair:</b> ${escapeHTML(c.hairColor)}</p>
+<p><b>Eyes:</b> ${escapeHTML(c.eyeColor)}</p>
+<p><b>Body:</b> ${escapeHTML(c.bodyType)}</p>
+<p><b>Outfit Style:</b> ${escapeHTML(c.outfitStyle)}</p>
+<p><b>Personality:</b> ${escapeHTML(c.personality)}</p>
+<p><b>Appearance:</b> ${escapeHTML(c.appearance)}</p>
+<p><b>Outfit:</b> ${escapeHTML(c.outfit)}</p>
+
+<div class="preview-actions">
+<button onclick="editCharacter(${i}); closeFullscreenPreview();">
+✏️ Edit
+</button>
+</div>
+
+</div>
+`;
+
+document.getElementById("fullscreenPreview").classList.add("active");
+
+}
+
+function closeFullscreenPreview(){
+document.getElementById("fullscreenPreview").classList.remove("active");
+}
+
 function previewGalleryCharacter(i){
 let c=galleryCharacters[i];
 
@@ -580,8 +674,19 @@ card.innerHTML=`
 <p>Personality: ${escapeHTML(c.personality)}</p>
 <p>Appearance: ${escapeHTML(c.appearance)}</p>
 <p>Outfit: ${escapeHTML(c.outfit)}</p>
-<button onclick="editCharacter(${i})">✏️ Edit</button>
-<button onclick="deleteCharacter(${i})">🗑️ Delete</button>
+
+<button onclick="openFullscreenPreview(${i})">
+👁️ View Fullscreen
+</button>
+
+<button onclick="editCharacter(${i})">
+✏️ Edit
+</button>
+
+<button onclick="deleteCharacter(${i})">
+🗑️ Delete
+</button>
+
 `;
 
 box.appendChild(card);
@@ -797,6 +902,19 @@ box.innerHTML="<p>Database error!</p>";
 
  load();
 </script>
+ 
+<!-- Fullscreen Character Preview -->
+
+<div id="fullscreenPreview" class="fullscreen-preview">
+
+<button onclick="closeFullscreenPreview()">
+✖ Close Preview
+</button>
+
+<div id="fullscreenCharacterDetails"></div>
+
+</div>
+
 </body>
 </html>
 
