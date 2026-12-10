@@ -699,6 +699,38 @@ Math.min(window.devicePixelRatio,2)
 
 stage.appendChild(threeRenderer.domElement);
 
+/* Touch and Mouse Rotation */
+
+let isDragging = false;
+let previousX = 0;
+
+threeRenderer.domElement.addEventListener("pointerdown",e=>{
+isDragging = true;
+previousX = e.clientX;
+});
+
+threeRenderer.domElement.addEventListener("pointermove",e=>{
+if(!isDragging)return;
+
+let difference = e.clientX-previousX;
+
+threeRotation += difference*0.01;
+
+previousX = e.clientX;
+});
+
+threeRenderer.domElement.addEventListener("pointerup",()=>{
+isDragging = false;
+});
+
+threeRenderer.domElement.addEventListener("pointercancel",()=>{
+isDragging = false;
+});
+
+threeRenderer.domElement.addEventListener("pointerleave",()=>{
+isDragging = false;
+});
+
 threeScene.add(new THREE.AmbientLight(0xffffff,2));
 
 let light = new THREE.DirectionalLight(0xffffff,3);
