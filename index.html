@@ -349,6 +349,20 @@ appearance:"Blonde hair, blue eyes",
 outfit:"Elegant fashion"
 }
 ];
+ function addGalleryCharacter(index){
+let character = galleryCharacters[index];
+
+if(!character){
+alert("Character not found!");
+return;
+}
+
+characters.push({...character});
+
+alert(character.name + " added successfully!");
+
+renderCharacters();
+}
 let notes=[];
 let media=[];
 
