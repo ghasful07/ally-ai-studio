@@ -207,6 +207,54 @@ margin-top:15px;
 flex:1;
 }
 
+/* 3D Character Viewer */
+
+#threeDViewer{
+display:none;
+position:fixed;
+inset:0;
+z-index:11000;
+background:#080d1b;
+padding:15px;
+overflow-y:auto;
+color:white;
+}
+
+#threeDViewer.active{
+display:block;
+}
+
+#threeDStage{
+width:100%;
+height:65vh;
+min-height:350px;
+background:radial-gradient(circle,#303c60,#101629);
+border:1px solid #394867;
+border-radius:16px;
+overflow:hidden;
+touch-action:none;
+}
+
+#threeDStage canvas{
+width:100%;
+height:100%;
+display:block;
+}
+
+.viewer-controls{
+display:flex;
+gap:10px;
+margin-top:15px;
+}
+
+.viewer-controls button{
+flex:1;
+}
+
+#threeDViewer h2{
+color:#c4b5fd;
+}
+
 </style>
 </head>
 <body>
@@ -366,6 +414,49 @@ oninput="renderMedia()"
 >
 <div id="mediaList"></div>
 </section>
+
+<!-- 3D Character Viewer -->
+
+<div id="threeDViewer">
+
+<h2>🎮 Ally 3D Character Studio</h2>
+
+<button onclick="close3DViewer()">✖ Close Viewer</button>
+
+<div id="threeDStage">
+</div>
+
+<div class="viewer-controls">
+
+<button onclick="rotate3D(-1)">
+↶ Rotate Left
+</button>
+
+<button onclick="rotate3D(1)">
+↷ Rotate Right
+</button>
+
+</div>
+
+<div class="viewer-controls">
+
+<button onclick="zoom3D(1)">
+＋ Zoom In
+</button>
+
+<button onclick="zoom3D(-1)">
+－ Zoom Out
+</button>
+
+</div>
+
+<p id="threeDStatus">
+3D Viewer Ready
+</p>
+
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/0.160.0/three.min.js"></script>
 
 <script>
 let characters=[];
@@ -553,7 +644,132 @@ Add to My Characters
 box.appendChild(card);
 });
 }
- 
+
+/* ALLY 3D ENGINE */
+
+let threeScene;
+let threeCamera;
+let threeRenderer;
+let threeCharacter;
+let threeRotation = 0;
+let threeZoom = 1;
+
+function open3DViewer(){
+
+if(typeof THREE === "undefined"){
+alert("3D Engine load হয়নি। Internet connection পরীক্ষা করো।");
+return;
+}
+
+document.getElementById("threeDViewer").classList.add("active");
+
+let stage = document.getElementById("threeDStage");
+
+if(threeRenderer){
+threeRenderer.dispose();
+threeRenderer = null;
+}
+
+stage.innerHTML = "";
+
+threeScene = new THREE.Scene();
+threeScene.background = new THREE.Color(0x18233d);
+
+threeCamera = new THREE.PerspectiveCamera(
+45,
+stage.clientWidth/stage.clientHeight,
+0.1,
+100
+);
+
+threeCamera.position.set(0,1.5,6);
+
+threeRenderer = new THREE.WebGLRenderer({
+antialias:true
+});
+
+threeRenderer.setSize(
+stage.clientWidth,
+stage.clientHeight
+);
+
+threeRenderer.setPixelRatio(
+Math.min(window.devicePixelRatio,2)
+);
+
+stage.appendChild(threeRenderer.domElement);
+
+threeScene.add(new THREE.AmbientLight(0xffffff,2));
+
+let light = new THREE.DirectionalLight(0xffffff,3);
+light.position.set(3,5,5);
+threeScene.add(light);
+
+/* Character Body */
+
+threeCharacter = new THREE.Group();
+
+let skin = new THREE.MeshStandardMaterial({
+color:0xd9a078,
+roughness:0.7
+});
+
+let clothes = new THREE.MeshStandardMaterial({
+color:0x8065ff,
+roughness:0.8
+});
+
+function part(geometry,material,x,y,z){
+let mesh = new THREE.Mesh(geometry,material);
+mesh.position.set(x,y,z);
+threeCharacter.add(mesh);
+}
+
+part(new THREE.SphereGeometry(0.48,32,32),skin,0,1.8,0);
+
+part(new THREE.CylinderGeometry(0.35,0.48,1.2,32),clothes,0,0.8,0);
+
+part(new THREE.CylinderGeometry(0.12,0.15,1.1,16),skin,-0.55,0.8,0);
+part(new THREE.CylinderGeometry(0.12,0.15,1.1,16),skin,0.55,0.8,0);
+
+part(new THREE.CylinderGeometry(0.14,0.17,1.2,16),clothes,-0.22,-0.4,0);
+part(new THREE.CylinderGeometry(0.14,0.17,1.2,16),clothes,0.22,-0.4,0);
+
+threeScene.add(threeCharacter);
+
+threeRotation = 0;
+threeZoom = 1;
+
+function animate(){
+if(!threeRenderer)return;
+
+requestAnimationFrame(animate);
+
+threeCharacter.rotation.y = threeRotation;
+
+threeCamera.position.z = 6/threeZoom;
+
+threeRenderer.render(threeScene,threeCamera);
+}
+
+animate();
+
+document.getElementById("threeDStatus").textContent =
+"3D Character Ready";
+}
+
+function close3DViewer(){
+document.getElementById("threeDViewer").classList.remove("active");
+}
+
+function rotate3D(direction){
+threeRotation += direction*0.25;
+}
+
+function zoom3D(direction){
+threeZoom = Math.max(0.6,Math.min(2,threeZoom+direction*0.15));
+}
+
 function openFullscreenPreview(i){
 
 let c = characters[i];
@@ -677,6 +893,10 @@ card.innerHTML=`
 
 <button onclick="openFullscreenPreview(${i})">
 👁️ View Fullscreen
+</button>
+
+<button onclick="open3DViewer()">
+🎮 Open 3D Viewer
 </button>
 
 <button onclick="editCharacter(${i})">
