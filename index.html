@@ -316,10 +316,6 @@ if(id==="media")renderMedia();
 async function createCharacter(){
 let name=document.getElementById("name").value.trim();
 let age=Number(document.getElementById("age").value);
-document.getElementById("hair").selectedIndex=0;
-document.getElementById("eyes").selectedIndex=0;
-document.getElementById("bodyType").selectedIndex=0;
-document.getElementById("outfitStyle").selectedIndex=0; 
 let file=document.getElementById("photo").files[0];
 
 if(!name){alert("Enter character name");return;}
