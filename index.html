@@ -714,7 +714,7 @@ let threeRenderer;
 let threeCharacter;
 let threeRotation = 0;
 let threeZoom = 1;
-
+let autoRotate = false;
 function open3DViewer(){
 
 if(typeof THREE === "undefined"){
@@ -1051,6 +1051,33 @@ threeRotation += direction*0.25;
 
 function zoom3D(direction){
 threeZoom = Math.max(0.6,Math.min(2,threeZoom+direction*0.15));
+}
+
+function toggleAutoRotate(){
+    autoRotate = !autoRotate;
+
+    document.getElementById("autoRotateBtn").textContent =
+    autoRotate ? "🔄 Auto Rotate: ON" : "🔄 Auto Rotate: OFF";
+}
+
+function set3DView(view){
+
+    if(view === "front"){
+        threeRotation = 0;
+    }
+
+    if(view === "side"){
+        threeRotation = Math.PI / 2;
+    }
+
+    if(view === "back"){
+        threeRotation = Math.PI;
+    }
+}
+
+function reset3DView(){
+    threeRotation = 0;
+    threeZoom = 1;
 }
 
 function openFullscreenPreview(i){
