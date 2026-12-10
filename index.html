@@ -671,6 +671,9 @@ box.innerHTML="<p>Database error!</p>";
 
  load();
 </script>
+ window.onerror = function(message, source, line){
+alert("Error: " + message + " Line: " + line);
+};
 </body>
 </html>
 
