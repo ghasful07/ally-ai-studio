@@ -89,6 +89,34 @@ transform:translateY(-5px);
 .character-image{
 height:260px;
 }
+.character-profile-card{
+background:linear-gradient(145deg,#202b43,#111827);
+border:1px solid #394867;
+border-radius:16px;
+padding:16px;
+margin:15px 0;
+box-shadow:0 5px 18px rgba(0,0,0,0.25);
+}
+
+.character-profile-card img{
+width:100%;
+height:220px;
+object-fit:cover;
+border-radius:12px;
+margin-bottom:12px;
+}
+
+.character-profile-card p{
+color:#dce6f5;
+font-size:14px;
+margin:9px 0;
+}
+
+.character-profile-card h3{
+color:#ffffff;
+font-size:21px;
+margin-bottom:12px;
+} 
 </style>
 </head>
 <body>
@@ -228,6 +256,7 @@ oninput="renderMedia()"
 
 <script>
 let characters=[];
+let editingCharacterIndex = -1; 
  let galleryCharacters=[
 {
 name:"Sophia",
@@ -308,22 +337,35 @@ reader.onload=()=>resolve(reader.result);
 reader.readAsDataURL(file);
 });
 }
-
-characters.push({
-id:Date.now(),
+let wasEditing = editingCharacterIndex >= 0;
+let updatedCharacter = {
+id: editingCharacterIndex >= 0
+? characters[editingCharacterIndex].id
+: Date.now(),
 name,
 age,
 style:document.getElementById("style").value,
 type:document.getElementById("type").value,
- hairColor:document.getElementById("hair").value,
+hairColor:document.getElementById("hair").value,
 eyeColor:document.getElementById("eyes").value,
 bodyType:document.getElementById("bodyType").value,
 outfitStyle:document.getElementById("outfitStyle").value,
-photo,
+photo: photo || (
+editingCharacterIndex >= 0
+? characters[editingCharacterIndex].photo
+: ""
+),
 personality:document.getElementById("personality").value,
 appearance:document.getElementById("characterDescription").value,
 outfit:document.getElementById("outfit").value
-});
+};
+
+if(editingCharacterIndex >= 0){
+characters[editingCharacterIndex] = updatedCharacter;
+editingCharacterIndex = -1;
+}else{
+characters.push(updatedCharacter);
+}
 
 save();
 document.getElementById("name").value="";
@@ -333,7 +375,9 @@ document.getElementById("personality").value="";
 document.getElementById("characterDescription").value="";
 document.getElementById("outfit").value="";
 
-alert("Character created successfully!");
+alert(wasEditing
+? "Character updated successfully!"
+: "Character created successfully!");
 show("characters");
 }
 function renderGallery(){
@@ -400,7 +444,7 @@ select.innerHTML="";
 
 characters.forEach((c,i)=>{
 let card=document.createElement("div");
-card.className="card";
+card.className="card character-profile-card";
 card.innerHTML=`
 <h3>${escapeHTML(c.name)}</h3>
 <img src="${c.photo||'data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22300%22 height=%22200%22%3E%3Crect width=%22100%25%22 height=%22100%25%22 fill=%22%23202b43%22/%3E%3C/svg%3E'}" alt="Character">
@@ -413,7 +457,8 @@ card.innerHTML=`
 <p>Personality: ${escapeHTML(c.personality)}</p>
 <p>Appearance: ${escapeHTML(c.appearance)}</p>
 <p>Outfit: ${escapeHTML(c.outfit)}</p>
-<button onclick="deleteCharacter(${i})">Delete</button>`;
+<button onclick="editCharacter(${i})">✏️ Edit</button>
+<button onclick="deleteCharacter(${i})">🗑️ Delete</button>
 box.appendChild(card);
 
 let option=document.createElement("option");
@@ -436,7 +481,23 @@ characters.splice(i,1);
 save();render();
 }
 }
+function editCharacter(i){
+let c=characters[i];
+editingCharacterIndex = i;
+document.getElementById("name").value=c.name;
+document.getElementById("age").value=c.age;
+document.getElementById("style").value=c.style;
+document.getElementById("type").value=c.type;
+document.getElementById("hair").value=c.hairColor;
+document.getElementById("eyes").value=c.eyeColor;
+document.getElementById("bodyType").value=c.bodyType;
+document.getElementById("outfitStyle").value=c.outfitStyle;
+document.getElementById("personality").value=c.personality;
+document.getElementById("characterDescription").value=c.appearance;
+document.getElementById("outfit").value=c.outfit;
 
+show("create");
+}
 function saveNote(){
 let text=document.getElementById("chatText").value.trim();
 if(!text)return alert("Write a note first");
