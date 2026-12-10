@@ -715,7 +715,9 @@ let threeCharacter;
 let threeRotation = 0;
 let threeZoom = 1;
 let autoRotate = false;
-function open3DViewer(){
+function open3DViewer(index){
+
+window.activeCharacterIndex = index;
 
 if(typeof THREE === "undefined"){
 alert("3D Engine load হয়নি। Internet connection পরীক্ষা করো।");
@@ -799,18 +801,22 @@ light.position.set(3,5,5);
 threeScene.add(light);
 
 /* Character Body */
- let selectedBodyType = document.getElementById("bodyType")?.value || "Average";
+let currentCharacter = characters[window.activeCharacterIndex] || {};
+
+let selectedBodyType = currentCharacter.bodyType || "Average";
 let characterHeight = 1;
 
 if(selectedBodyType === "Slim") characterHeight = 1.05;
 if(selectedBodyType === "Athletic") characterHeight = 1.02;
 if(selectedBodyType === "Curvy") characterHeight = 0.98;
 if(selectedBodyType === "Muscular") characterHeight = 1.03;
- let heightSlider = document.getElementById("characterHeightSlider");
+
+let heightSlider = document.getElementById("characterHeightSlider");
 
 if(heightSlider){
     characterHeight = Number(heightSlider.value);
 }
+
 threeCharacter = new THREE.Group();
 
 let selectedSkinColor = document.getElementById("threeSkinColor")?.value || "#d9a078";
@@ -827,96 +833,9 @@ let clothes = new THREE.MeshStandardMaterial({
     roughness: 0.8
 });
 
-function part(geometry,material,x,y,z){
-let mesh = new THREE.Mesh(geometry,material);
-mesh.position.set(x,y,z);
-threeCharacter.add(mesh);
-}
+let selectedHairStyle = currentCharacter.hairStyle || "Short";
 
-
-let headSize = selectedBodyType === "Muscular" ? 0.52 : 0.48;
-
-let bodyWidth = 1;
-let shoulderWidth = 1;
-
-if(selectedBodyType === "Slim"){
-    bodyWidth = 0.80;
-    shoulderWidth = 0.85;
-}
-if(selectedBodyType === "Athletic"){
-    bodyWidth = 1.05;
-    shoulderWidth = 1.15;
-}
-if(selectedBodyType === "Curvy"){
-    bodyWidth = 1.15;
-    shoulderWidth = 1.05;
-}
-if(selectedBodyType === "Muscular"){
-    bodyWidth = 1.25;
-    shoulderWidth = 1.30;
-}
-
-let bodyGeometry = new THREE.CylinderGeometry(
-    0.35 * shoulderWidth,
-    0.48 * bodyWidth,
-    1.2,
-    32
-);
-
-part(
-    new THREE.SphereGeometry(headSize,32,32),
-    skin,0,1.8,0
-);
-
-part(bodyGeometry,clothes,0,0.8,0);
-
-// Arms
-part(
-    new THREE.CylinderGeometry(0.12,0.15,1.1,24),
-    skin,-0.58,0.8,0
-);
-
-part(
-    new THREE.CylinderGeometry(0.12,0.15,1.1,24),
-    skin,0.58,0.8,0
-);
-
-// Legs
-part(
-    new THREE.CylinderGeometry(0.14,0.17,1.2,24),
-    clothes,-0.22,-0.4,0
-);
-
-part(
-    new THREE.CylinderGeometry(0.14,0.17,1.2,24),
-    clothes,0.22,-0.4,0
-);
-
-/* FACE DETAILS */
-
-/* FACE DETAILS */
-
-let eyeWhite = new THREE.MeshStandardMaterial({
-    color: 0xffffff
-});
-
-let selectedEyeColor =
-document.getElementById("eyes")?.value || "Brown";
-
-let iris = new THREE.MeshStandardMaterial({
-    color: selectedEyeColor
-});
-
-let black = new THREE.MeshStandardMaterial({
-    color: 0x111111
-});
-
-let selectedHairStyle =
-document.getElementById("hairStyle")?.value || "Short";
-
-let selectedHairColor =
-document.getElementById("threeHairColor")?.value || "#21150f";
-
+let selectedHairColor = currentCharacter.hairColor || "#21150f";
 let hairMaterial = new THREE.MeshStandardMaterial({
     color: selectedHairColor,
     roughness: 0.8
@@ -1207,7 +1126,7 @@ card.innerHTML=`
 👁️ View Fullscreen
 </button>
 
-<button onclick="open3DViewer()">
+<button onclick="open3DViewer(${i})">
 🎮 Open 3D Viewer
 </button>
 
