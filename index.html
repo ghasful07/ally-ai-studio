@@ -778,6 +778,7 @@ light.position.set(3,5,5);
 threeScene.add(light);
 
 /* Character Body */
+ let selectedBodyType = document.getElementById("bodyType")?.value || "Average";
 let characterHeight = 1;
 
 if(selectedBodyType === "Slim") characterHeight = 1.05;
