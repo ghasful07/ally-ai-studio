@@ -403,6 +403,9 @@ ${c.photo
 <p>${escapeHTML(c.personality)}</p>
 <p>${escapeHTML(c.appearance)}</p>
 <p>${escapeHTML(c.outfit)}</p>
+<button onclick="previewGalleryCharacter(${i})">
+👁️ View Details
+</button>
 <button onclick="addGalleryCharacter(${i})">
 Add to My Characters
 </button>
@@ -413,6 +416,18 @@ Add to My Characters
 box.appendChild(card);
 });
 }
+function previewGalleryCharacter(i){
+let c=galleryCharacters[i];
+
+alert(
+"Character: "+c.name+
+"\nAge: "+c.age+
+"\nStyle: "+c.style+
+"\nPersonality: "+c.personality+
+"\nAppearance: "+c.appearance+
+"\nOutfit: "+c.outfit
+);
+} 
 function addGalleryCharacter(i){
 let c=galleryCharacters[i];
 
