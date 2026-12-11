@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="bn">
 <head>
@@ -7,1365 +6,429 @@
 <title>Ally AI Character Studio</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#0b1020;color:#f5f5fa;font-family:Arial,sans-serif;padding:16px}
-header{text-align:center;padding:20px;background:#151d31;border-radius:15px}
-h1{font-size:23px;color:#c4b5fd}
-nav{display:flex;gap:7px;flex-wrap:wrap;margin:15px 0}
-button{background:#8b5cf6;color:white;border:0;padding:11px;border-radius:9px;cursor:pointer}
-nav button{flex:1;min-width:90px}
-section{background:#151d31;padding:16px;border-radius:14px;margin:12px 0}
-input,select,textarea{width:100%;padding:12px;margin:7px 0 12px;background:#0b1020;color:white;border:1px solid #39445e;border-radius:8px}
-textarea{min-height:75px}
-label{color:#c4b5fd}
-.card{background:#202b43;padding:12px;border-radius:12px;margin:12px 0}
-.card img{width:100%;max-height:250px;object-fit:cover;border-radius:10px}
-.hidden{display:none}
-small{color:#aeb8ce}
- .character-card{
-background:#202033;
-border-radius:18px;
-overflow:hidden;
-margin:15px 0;
-box-shadow:0 5px 18px rgba(0,0,0,0.35);
+body{
+ margin:0;padding:14px;background:#0b1020;color:#f5f5fa;
+ font-family:Arial,sans-serif
 }
-
-.character-image{
-height:220px;
-background:linear-gradient(135deg,#6a5acd,#222244);
-display:flex;
-align-items:center;
-justify-content:center;
+header{text-align:center;padding:18px;background:#151d33;border-radius:14px}
+h1{color:#c5a5ff;margin:5px}
+h2{font-size:19px;color:#c5a5ff}
+.panel{background:#151d33;padding:15px;border-radius:14px;margin:14px 0}
+input,select,textarea,button{
+ width:100%;padding:12px;margin:6px 0;border-radius:9px;
+ border:1px solid #394563;background:#202b45;color:white;font-size:15px
 }
-
-.character-avatar{
-font-size:90px;
+button{background:#7048c9;border:0;font-weight:bold}
+button:active{opacity:.7}
+.row{display:flex;gap:8px}
+.row button{flex:1}
+#preview{
+ height:340px;background:radial-gradient(#35456c,#10182b);
+ border-radius:14px;display:flex;align-items:center;
+ justify-content:center;overflow:hidden;position:relative
 }
-.character-photo{
-width:100%;
-height:100%;
-object-fit:cover;
-display:block;
+#avatar{width:150px;height:270px;position:relative;transform-style:preserve-3d}
+.head{
+ width:85px;height:100px;border-radius:45% 45% 42% 42%;
+ position:absolute;top:0;left:32px;background:#d9a17f
 }
-.character-info{
-padding:18px;
-color:white;
+.hair{
+ position:absolute;top:-8px;left:25px;width:100px;height:48px;
+ background:#24170f;border-radius:50% 50% 15% 15%;z-index:2
 }
-
-.character-info h3{
-font-size:24px;
-margin-bottom:10px;
+.neck{position:absolute;top:88px;left:62px;width:25px;height:35px;background:#d9a17f}
+.body{
+ position:absolute;top:115px;left:15px;width:120px;height:105px;
+ background:#7048c9;border-radius:35px 35px 15px 15%
 }
-
-.character-info p{
-margin:8px 0;
-color:#ccccdd;
+.eyes{position:absolute;top:43px;left:47px;z-index:3;letter-spacing:23px;color:#171717}
+.mouth{position:absolute;top:73px;left:66px;z-index:3;color:#8b3946}
+.arms{
+ position:absolute;top:125px;left:-5px;width:160px;height:90px;
+ border-left:17px solid #d9a17f;border-right:17px solid #d9a17f;
+ border-radius:25px
 }
-
-.character-info button{
-width:100%;
-padding:12px;
-border:0;
-border-radius:10px;
-background:#8065ff;
-color:white;
-font-weight:bold;
+.legs{
+ position:absolute;top:210px;left:35px;width:80px;height:65px;
+ border-left:30px solid #27334c;border-right:30px solid #27334c
 }
-#galleryList{
-display:grid;
-grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
-gap:20px;
-padding:10px;
-}
-
 .character-card{
-width:100%;
-transition:transform 0.3s ease;
+ background:#202b45;padding:12px;border-radius:10px;margin:8px 0
 }
-
-.character-card:hover{
-transform:translateY(-5px);
-}
-
-.character-image{
-height:260px;
-}
-.character-profile-card{
-background:linear-gradient(145deg,#202b43,#111827);
-border:1px solid #394867;
-border-radius:16px;
-padding:16px;
-margin:15px 0;
-box-shadow:0 5px 18px rgba(0,0,0,0.25);
-}
-
-.character-profile-card img{
-width:100%;
-height:220px;
-object-fit:cover;
-border-radius:12px;
-margin-bottom:12px;
-}
-
-.character-profile-card p{
-color:#dce6f5;
-font-size:14px;
-margin:9px 0;
-}
-
-.character-profile-card h3{
-color:#ffffff;
-font-size:21px;
-margin-bottom:12px;
-} 
- .popup-overlay{
-display:none;
-position:fixed;
-inset:0;
-background:rgba(0,0,0,0.85);
-z-index:9999;
-justify-content:center;
-align-items:center;
-padding:15px;
-}
-
-.popup-content{
-background:#202b43;
-width:100%;
-max-width:450px;
-max-height:90vh;
-overflow-y:auto;
-border-radius:18px;
-padding:18px;
-color:white;
-}
-
-.popup-content img{
-width:100%;
-height:250px;
-object-fit:cover;
-border-radius:12px;
-}
-
-.popup-content h2{
-color:#c4b5fd;
-}
-
-.popup-content p{
-margin:10px 0;
-}
-
-.popup-close{
-width:100%;
-margin-top:15px;
-background:#ef4444;
-}
- 
-/* Fullscreen Character Preview */
-
-.fullscreen-preview{
-display:none;
-position:fixed;
-inset:0;
-z-index:10000;
-background:#0b1020;
-color:white;
-overflow-y:auto;
-padding:18px;
-}
-
-.fullscreen-preview.active{
-display:block;
-}
-
-.fullscreen-preview img{
-width:100%;
-height:55vh;
-object-fit:contain;
-background:#151d31;
-border-radius:15px;
-}
-
-.preview-info{
-background:#151d31;
-padding:18px;
-border-radius:15px;
-margin-top:15px;
-}
-
-.preview-info p{
-margin:12px 0;
-color:#dce6f5;
-}
-
-.preview-actions{
-display:flex;
-gap:10px;
-margin-top:15px;
-}
-
-.preview-actions button{
-flex:1;
-}
-
-/* 3D Character Viewer */
-
-#threeDViewer{
-display:none;
-position:fixed;
-inset:0;
-z-index:11000;
-background:#080d1b;
-padding:15px;
-overflow-y:auto;
-color:white;
-}
-
-#threeDViewer.active{
-display:block;
-}
-
-#threeDStage{
-width:100%;
-height:65vh;
-min-height:350px;
-background:radial-gradient(circle,#303c60,#101629);
-border:1px solid #394867;
-border-radius:16px;
-overflow:hidden;
-touch-action:none;
-}
-
-#threeDStage canvas{
-width:100%;
-height:100%;
-display:block;
-}
-
-.viewer-controls{
-display:flex;
-gap:10px;
-margin-top:15px;
-}
-
-.viewer-controls button{
-flex:1;
-}
-
-#threeDViewer h2{
-color:#c4b5fd;
-}
-
+.small{font-size:12px;color:#aeb9d2}
+.hidden{display:none}
 </style>
 </head>
 <body>
 
 <header>
-<h1>✨ ALLY AI CHARACTER STUDIO</h1>
-<p>Private Character Creation Studio</p>
-<small>Realistic • 3D • Normal • Adult 18+</small>
+<h1>💜 Ally AI Character Studio</h1>
+<p>My Personal Character Creation Studio</p>
 </header>
 
-<nav>
-<button onclick="show('home')">Home</button>
-<button onclick="show('create')">Create</button>
-<button onclick="show('characters')">My Characters</button>
-<button onclick="show('chat')">Chat Notes</button>
-<button onclick="show('gallery')">Character Gallery</button>
-<button onclick="show('media')">Media</button>
-</nav>
-
-<section id="home">
-<h2>Welcome Creator ❤️</h2>
-<p>তোমার নিজের AI Character Studio-তে স্বাগতম।</p>
-<p>এখানে নিজের কাল্পনিক প্রাপ্তবয়স্ক চরিত্র তৈরি ও সংরক্ষণ করতে পারবে।</p>
+<section class="panel">
+<h2>👩 3D Character Preview</h2>
+<div id="preview">
+ <div id="avatar">
+  <div class="hair" id="hairModel"></div>
+  <div class="head" id="headModel"></div>
+  <div class="eyes">● ●</div>
+  <div class="mouth">⌣</div>
+  <div class="neck"></div>
+  <div class="arms"></div>
+  <div class="body" id="bodyModel"></div>
+  <div class="legs"></div>
+ </div>
+</div>
+<div class="row">
+<button onclick="rotateCharacter()">🔄 Rotate</button>
+<button onclick="resetView()">Front View</button>
+</div>
 </section>
-<section id="gallery" class="hidden">
-<h2>🌟 Ready-made Character Gallery</h2>
-<p>Choose your AI Character</p>
 
-<input
-id="gallerySearch"
-type="text"
-placeholder="🔍 Search Character..."
-oninput="renderGallery()"
->
+<section class="panel">
+<h2>✨ Create Character</h2>
+<label>Character Name</label>
+<input id="charName" placeholder="Enter character name">
 
-<select id="galleryFilter" onchange="renderGallery()">
-<option value="All">All Characters</option>
-<option value="Realistic 3D">Realistic 3D</option>
-<option value="Realistic">Realistic</option>
-<option value="3D">3D</option>
+<label>Hair Style</label>
+<select id="hairStyle">
+<option value="long">Long Hair</option>
+<option value="short">Short Hair</option>
+<option value="curly">Curly Hair</option>
+<option value="ponytail">Ponytail</option>
 </select>
 
-<div id="galleryList"></div>
-</section>
-<div id="characterPopup" class="popup-overlay">
-  <div class="popup-content">
-    <div id="popupDetails"></div>
-    <button class="popup-close" onclick="closeCharacterPopup()">
-      ✖ Close
-    </button>
-  </div>
-</div> 
-<section id="create" class="hidden">
-<h2>Create New Character</h2>
-
-<label>Character Name</label>
-<input id="name" placeholder="Character Name">
-<label>Character Age</label>
-<input id="age" type="number" min="18" max="99" placeholder="Age (18+)">
-
 <label>Hair Color</label>
-<select id="hair">
-<option>Black</option>
-<option>Brown</option>
-<option>Blonde</option>
-<option>Red</option>
-<option>White</option>
+<select id="hairColor">
+<option value="#24170f">Black</option>
+<option value="#654321">Brown</option>
+<option value="#a77b45">Golden Brown</option>
+<option value="#d6d6d6">Silver</option>
+</select>
+
+<label>Skin Tone</label>
+<select id="skinColor">
+<option value="#f1c7a5">Fair</option>
+<option value="#d9a17f">Medium</option>
+<option value="#a96f4e">Brown</option>
+<option value="#70452f">Deep Brown</option>
 </select>
 
 <label>Eye Color</label>
-<select id="eyes">
-<option>Brown</option>
-<option>Blue</option>
-<option>Green</option>
-<option>Black</option>
-<option>Grey</option>
-</select>
-<label>Body Type</label>
-<select id="bodyType">
-<option>Slim</option>
-<option>Athletic</option>
-<option>Curvy</option>
-<option>Average</option>
-<option>Muscular</option>
+<select id="eyeColor">
+<option value="#292929">Black</option>
+<option value="#4b7a9b">Blue</option>
+<option value="#4c7545">Green</option>
+<option value="#76502d">Brown</option>
 </select>
 
-<label>Outfit Style</label>
-<select id="outfitStyle">
-<option>Casual</option>
-<option>Elegant</option>
-<option>Formal</option>
-<option>Party Wear</option>
-<option>Traditional</option>
-<option>Custom Outfit</option>
-</select> 
-<label>Personality</label>
-<select id="personality">
-<option>Friendly</option>
-<option>Romantic</option>
-<option>Confident</option>
-<option>Intelligent</option>
-<option>Funny</option>
-<option>Shy</option>
-<option>Caring</option>
-</select>
+<label>Outfit Color</label>
+<input type="color" id="outfitColor" value="#7048c9">
 
-<label>Character Appearance</label>
-<textarea id="characterDescription" placeholder="Describe your character..."></textarea> 
-
-<label>Design Style</label>
-<select id="style">
-<option>Realistic</option>
-<option>3D</option>
-<option>Realistic + 3D</option>
-</select>
-
-<label>Content Type</label>
-<select id="type">
-<option>Normal</option>
-<option>Adult 18+</option>
-<option>Normal + Adult</option>
-</select>
-
-<label>Character Photo</label>
-<input id="photo" type="file" accept="image/*">
-
-<label>Outfit</label>
-<textarea id="outfit" placeholder="Clothing and fashion"></textarea>
-<label>3D Hair Style</label>
-<select id="hairStyle">
-<option value="Short">Short Hair</option>
-<option value="Long">Long Hair</option>
-<option value="Curly">Curly Hair</option>
-<option value="Bald">Bald</option>
-</select>
-
-<label>3D Hair Color</label>
-<select id="threeHairColor">
-<option value="#21150f">Black</option>
-<option value="#654321">Brown</option>
-<option value="#d4af37">Blonde</option>
-<option value="#a52a2a">Red</option>
-</select>
-
-<label>3D Skin Color</label>
-<select id="threeSkinColor">
-<option value="#d9a078">Natural</option>
-<option value="#f1c27d">Light</option>
-<option value="#8d5524">Brown</option>
-<option value="#5c3830">Dark Brown</option>
-</select>
- <label>3D Outfit Color</label>
-<select id="threeOutfitColor">
-<option value="#8065ff">Purple</option>
-<option value="#111111">Black</option>
-<option value="#ffffff">White</option>
-<option value="#e63946">Red</option>
-<option value="#2463a6">Blue</option>
-<option value="#228b22">Green</option>
-</select>
- <label>Character Height</label>
-<input
-id="characterHeightSlider"
-type="range"
-min="0.8"
-max="1.3"
-step="0.05"
-value="1"
->
-<button onclick="createCharacter()">Save Character</button>
+<button onclick="createCharacter()">💜 Create Character</button>
 </section>
 
-<section id="characters" class="hidden">
-<h2>My Characters</h2>
-<div id="list"></div>
+<section class="panel">
+<h2>🖼️ Character Gallery</h2>
+<div id="gallery">
+<p class="small">Your saved characters will appear here.</p>
+</div>
 </section>
 
-<section id="chat" class="hidden">
-<h2>Character Chat Notes</h2>
-<select id="chatCharacter"></select>
-<textarea id="chatText" placeholder="Write conversation notes"></textarea>
-<button onclick="saveNote()">Save Note</button>
-<div id="notes"></div>
-<small>এটি আপাতত নোট সিস্টেম, AI Chat পরবর্তী সংস্করণে যুক্ত হবে।</small>
+<section class="panel">
+<h2>📝 Character Notes</h2>
+<textarea id="notes" rows="4" placeholder="Write character details..."></textarea>
+<button onclick="saveNotes()">Save Notes</button>
 </section>
 
-<section id="media" class="hidden">
-<h2>Audio & Video Studio</h2>
-<input id="mediaTitle" placeholder="Media Name">
-<input id="mediaFile" type="file" accept="audio/*,video/*" onchange="console.log(this.files[0])">
-<button onclick="addMedia()">Add Media</button>
- <input
-id="mediaSearch"
-type="text"
-placeholder="Search your media..."
-oninput="renderMedia()"
->
+<!-- PART 2 WILL CONTINUE HERE -->
+ <section class="panel">
+<h2>🎵 Audio & Video Studio</h2>
+<input type="file" id="mediaFile" accept="audio/*,video/*">
+<input id="mediaName" placeholder="Media name">
+<button onclick="addMedia()">➕ Add Media</button>
+<input id="mediaSearch" placeholder="Search media..." oninput="showMedia()">
 <div id="mediaList"></div>
 </section>
 
-<!-- 3D Character Viewer -->
-
-<div id="threeDViewer">
-
-<h2>🎮 Ally 3D Character Studio</h2>
-
-<button onclick="close3DViewer()">✖ Close Viewer</button>
-
-<div id="threeDStage">
-</div>
-
-<div class="viewer-controls">
-
-<div class="viewer-controls">
-<button onclick="toggleAutoRotate()" id="autoRotateBtn">
-🔄 Auto Rotate: OFF
-</button>
-<button onclick="reset3DView()">
-🎯 Reset View
-</button>
-</div>
-
-<div class="viewer-controls">
-<button onclick="set3DView('front')">
-Front View
-</button>
-<button onclick="set3DView('side')">
-Side View
-</button>
-<button onclick="set3DView('back')">
-Back View
-</button>
-</div>
-
-<button onclick="rotate3D(-1)">
-↶ Rotate Left
-</button>
-
-<button onclick="rotate3D(1)">
-↷ Rotate Right
-</button>
-
-</div>
-
-<div class="viewer-controls">
-
-<button onclick="zoom3D(1)">
-＋ Zoom In
-</button>
-
-<button onclick="zoom3D(-1)">
-－ Zoom Out
-</button>
-
-</div>
-
-<p id="threeDStatus">
-3D Viewer Ready
-</p>
-
-</div>
-
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/0.160.0/three.min.js"></script>
+<section class="panel">
+<h2>💾 Backup & Restore</h2>
+<button onclick="exportData()">Export Backup</button>
+<input type="file" id="backupFile" accept=".json">
+<button onclick="importData()">Import Backup</button>
+</section>
 
 <script>
-let characters=[];
-let editingCharacterIndex = -1; 
- let galleryCharacters=[
-{
-name:"Sophia",
-age:25,
-style:"Realistic 3D",
-personality:"Friendly, caring and intelligent",
-appearance:"Long brown hair, brown eyes",
-outfit:"Modern fashion",
-photo:"" 
-},
-{
-name:"Alex",
-age:28,
-style:"Realistic 3D",
-personality:"Confident, helpful and friendly",
-appearance:"Black hair, brown eyes",
-outfit:"Casual fashion"
-},
-{
-name:"Emma",
-age:24,
-style:"Realistic 3D",
-personality:"Creative, cheerful and kind",
-appearance:"Blonde hair, blue eyes",
-outfit:"Elegant fashion"
-}
-];
- function addGalleryCharacter(index){
-let character = galleryCharacters[index];
+let characters = JSON.parse(localStorage.getItem("allyCharacters") || "[]");
+let rotation = 0;
+let currentMedia = [];
 
-if(!character){
-alert("Character not found!");
-return;
+function saveCharacters(){
+ localStorage.setItem("allyCharacters", JSON.stringify(characters));
 }
 
-characters.push({...character});
+function createCharacter(){
+ const name = document.getElementById("charName").value.trim();
+ if(!name){
+  alert("Please enter character name");
+  return;
+ }
 
-alert(character.name + " added successfully!");
+ const character = {
+  id: Date.now(),
+  name,
+  hairStyle: document.getElementById("hairStyle").value,
+  hairColor: document.getElementById("hairColor").value,
+  skinColor: document.getElementById("skinColor").value,
+  eyeColor: document.getElementById("eyeColor").value,
+  outfitColor: document.getElementById("outfitColor").value
+ };
 
-renderCharacters();
-}
-let notes=[];
-let media=[];
-
-function load(){
-try{
-characters=JSON.parse(localStorage.getItem("allyCharacters")||"[]");
-notes=JSON.parse(localStorage.getItem("allyNotes")||"[]");
-media=JSON.parse(localStorage.getItem("allyMedia")||"[]");
-}catch(e){
-characters=[];notes=[];media=[];
-}
-render();
-}
-
-function save(){
-localStorage.setItem("allyCharacters",JSON.stringify(characters));
-localStorage.setItem("allyNotes",JSON.stringify(notes));
-localStorage.setItem("allyMedia",JSON.stringify(media));
+ characters.push(character);
+ saveCharacters();
+ applyCharacter(character);
+ showGallery();
+ alert("Character created successfully!");
 }
 
-function show(id){
-document.querySelectorAll("section").forEach(s=>s.classList.add("hidden"));
-document.getElementById(id).classList.remove("hidden");
- if(id==="gallery")renderGallery();
-if(id==="characters")render();
-if(id==="chat")renderNotes();
-if(id==="media")renderMedia();
+function applyCharacter(c){
+ document.getElementById("charName").value = c.name;
+ document.getElementById("hairStyle").value = c.hairStyle;
+ document.getElementById("hairColor").value = c.hairColor;
+ document.getElementById("skinColor").value = c.skinColor;
+ document.getElementById("eyeColor").value = c.eyeColor;
+ document.getElementById("outfitColor").value = c.outfitColor;
+
+ document.getElementById("hairModel").style.background = c.hairColor;
+ document.getElementById("headModel").style.background = c.skinColor;
+ document.querySelector(".neck").style.background = c.skinColor;
+ document.querySelector(".arms").style.borderLeftColor = c.skinColor;
+ document.querySelector(".arms").style.borderRightColor = c.skinColor;
+ document.querySelector(".body").style.background = c.outfitColor;
+ document.querySelector(".eyes").style.color = c.eyeColor;
+
+ const hair = document.getElementById("hairModel");
+ hair.style.height = c.hairStyle === "short" ? "30px" : "65px";
+ hair.style.borderRadius = c.hairStyle === "curly" ? "50%" : "50% 50% 15% 15%";
 }
 
-async function createCharacter(){
-let name=document.getElementById("name").value.trim();
-let age=Number(document.getElementById("age").value);
+function showGallery(){
+ const gallery = document.getElementById("gallery");
+ gallery.innerHTML = "";
 
-let file=document.getElementById("photo").files[0];
- 
-document.getElementById("hair").selectedIndex=0;
-document.getElementById("eyes").selectedIndex=0;
-document.getElementById("bodyType").selectedIndex=0;
-document.getElementById("outfitStyle").selectedIndex=0;
-if(!name){alert("Enter character name");return;}
-if(!age||age<18){alert("Character must be 18+");return;}
+ if(characters.length === 0){
+  gallery.innerHTML = "<p class='small'>No characters saved yet.</p>";
+  return;
+ }
 
-let photo="";
-if(file){
-if(file.size>5242880){
-alert("ছবিটি 1.5 MB-এর নিচে রাখো।");
-return;
+ characters.forEach(c => {
+  const card = document.createElement("div");
+  card.className = "character-card";
+
+  const title = document.createElement("strong");
+  title.textContent = c.name;
+
+  const load = document.createElement("button");
+  load.textContent = "Open Character";
+  load.onclick = () => applyCharacter(c);
+
+  const del = document.createElement("button");
+  del.textContent = "Delete Character";
+  del.style.background = "#a83250";
+  del.onclick = () => deleteCharacter(c.id);
+
+  card.append(title, load, del);
+  gallery.appendChild(card);
+ });
 }
-photo=await new Promise(resolve=>{
-let reader=new FileReader();
-reader.onload=()=>resolve(reader.result);
-reader.readAsDataURL(file);
-});
+
+function deleteCharacter(id){
+ if(!confirm("Delete this character?")) return;
+ characters = characters.filter(c => c.id !== id);
+ saveCharacters();
+ showGallery();
 }
-let wasEditing = editingCharacterIndex >= 0;
-let updatedCharacter = {
-id: editingCharacterIndex >= 0
-? characters[editingCharacterIndex].id
-: Date.now(),
-name,
-age,
-style:document.getElementById("style").value,
-type:document.getElementById("type").value,
-hairColor:document.getElementById("hair").value,
-eyeColor:document.getElementById("eyes").value,
-bodyType:document.getElementById("bodyType").value,
-outfitStyle:document.getElementById("outfitStyle").value,
-photo: photo || (
-editingCharacterIndex >= 0
-? characters[editingCharacterIndex].photo
-: ""
-),
-personality:document.getElementById("personality").value,
-appearance:document.getElementById("characterDescription").value,
-outfit:document.getElementById("outfit").value
+
+function rotateCharacter(){
+ rotation += 45;
+ document.getElementById("avatar").style.transform =
+  "rotateY(" + rotation + "deg)";
+}
+
+function resetView(){
+ rotation = 0;
+ document.getElementById("avatar").style.transform = "rotateY(0deg)";
+}
+
+function saveNotes(){
+ localStorage.setItem("allyNotes", document.getElementById("notes").value);
+ alert("Notes saved!");
+}
+
+/* MEDIA DATABASE */
+
+let db;
+
+const request = indexedDB.open("AllyMediaDB", 1);
+
+request.onupgradeneeded = function(e){
+ db = e.target.result;
+ if(!db.objectStoreNames.contains("media")){
+  db.createObjectStore("media", {keyPath:"id", autoIncrement:true});
+ }
 };
 
-if(editingCharacterIndex >= 0){
-characters[editingCharacterIndex] = updatedCharacter;
-editingCharacterIndex = -1;
-}else{
-characters.push(updatedCharacter);
-}
-
-save();
-document.getElementById("name").value="";
-document.getElementById("age").value="";
-document.getElementById("photo").value="";
-document.getElementById("personality").value="";
-document.getElementById("characterDescription").value="";
-document.getElementById("outfit").value="";
-
-alert(wasEditing
-? "Character updated successfully!"
-: "Character created successfully!");
-show("characters");
-}
-function renderGallery(){
-let box=document.getElementById("galleryList");
-box.innerHTML="";
-
-let search=document.getElementById("gallerySearch").value.toLowerCase().trim();
-let filter=document.getElementById("galleryFilter").value;
-
-let filteredCharacters=galleryCharacters.filter(c=>{
-let matchName=c.name.toLowerCase().includes(search);
-let matchStyle=filter==="All" || c.style===filter;
-return matchName && matchStyle;
-});
-
-filteredCharacters.forEach((c)=>{
-let i=galleryCharacters.indexOf(c);
-let card=document.createElement("div");
-card.className="card";
-
-card.innerHTML=`
-<div class="character-card">
-<div class="character-image">
-${c.photo
-? `<img src="${escapeHTML(c.photo)}" class="character-photo">`
-: `<div class="character-avatar">👤</div>`}
-</div>
-<div class="character-info">
-<h3>${escapeHTML(c.name)}</h3>
-<p>Age: ${c.age}+</p>
-<p>${escapeHTML(c.style)}</p>
-<p>${escapeHTML(c.personality)}</p>
-<p>${escapeHTML(c.appearance)}</p>
-<p>${escapeHTML(c.outfit)}</p>
-<button onclick="previewGalleryCharacter(${i})">
-👁️ View Details
-</button>
-<button onclick="addGalleryCharacter(${i})">
-Add to My Characters
-</button>
-</div>
-</div>
-`;
-
-box.appendChild(card);
-});
-}
-
-/* ALLY 3D ENGINE */
-
-let threeScene;
-let threeCamera;
-let threeRenderer;
-let threeCharacter;
-let threeRotation = 0;
-let threeZoom = 1;
-let autoRotate = false;
-function open3DViewer(index){
-
-window.activeCharacterIndex = index;
-
-if(typeof THREE === "undefined"){
-alert("3D Engine load হয়নি। Internet connection পরীক্ষা করো।");
-return;
-}
-
-document.getElementById("threeDViewer").classList.add("active");
-
-let stage = document.getElementById("threeDStage");
-
-if(threeRenderer){
-threeRenderer.dispose();
-threeRenderer = null;
-}
-
-stage.innerHTML = "";
-
-threeScene = new THREE.Scene();
-threeScene.background = new THREE.Color(0x18233d);
-
-threeCamera = new THREE.PerspectiveCamera(
-45,
-stage.clientWidth/stage.clientHeight,
-0.1,
-100
-);
-
-threeCamera.position.set(0,1.5,6);
-
-threeRenderer = new THREE.WebGLRenderer({
-antialias:true
-});
-
-threeRenderer.setSize(
-stage.clientWidth,
-stage.clientHeight
-);
-
-threeRenderer.setPixelRatio(
-Math.min(window.devicePixelRatio,2)
-);
-
-stage.appendChild(threeRenderer.domElement);
-
-/* Touch and Mouse Rotation */
-
-let isDragging = false;
-let previousX = 0;
-
-threeRenderer.domElement.addEventListener("pointerdown",e=>{
-isDragging = true;
-previousX = e.clientX;
-});
-
-threeRenderer.domElement.addEventListener("pointermove",e=>{
-if(!isDragging)return;
-
-let difference = e.clientX-previousX;
-
-threeRotation += difference*0.01;
-
-previousX = e.clientX;
-});
-
-threeRenderer.domElement.addEventListener("pointerup",()=>{
-isDragging = false;
-});
-
-threeRenderer.domElement.addEventListener("pointercancel",()=>{
-isDragging = false;
-});
-
-threeRenderer.domElement.addEventListener("pointerleave",()=>{
-isDragging = false;
-});
-
-threeScene.add(new THREE.AmbientLight(0xffffff,2));
-
-let light = new THREE.DirectionalLight(0xffffff,3);
-light.position.set(3,5,5);
-threeScene.add(light);
-
-/* Character Body */
-let currentCharacter = characters[window.activeCharacterIndex] || {};
-
-let selectedBodyType = currentCharacter.bodyType || "Average";
-let characterHeight = 1;
-
-if(selectedBodyType === "Slim") characterHeight = 1.05;
-if(selectedBodyType === "Athletic") characterHeight = 1.02;
-if(selectedBodyType === "Curvy") characterHeight = 0.98;
-if(selectedBodyType === "Muscular") characterHeight = 1.03;
-
-let heightSlider = document.getElementById("characterHeightSlider");
-
-if(heightSlider){
-    characterHeight = Number(heightSlider.value);
-}
-
-threeCharacter = new THREE.Group();
-
-let selectedSkinColor = document.getElementById("threeSkinColor")?.value || "#d9a078";
-
-let skin = new THREE.MeshStandardMaterial({
-    color: selectedSkinColor,
-    roughness: 0.7
-});
-
-let selectedOutfitColor = document.getElementById("threeOutfitColor")?.value || "#8065ff";
-
-let clothes = new THREE.MeshStandardMaterial({
-    color: selectedOutfitColor,
-    roughness: 0.8
-});
-
-let selectedHairStyle = currentCharacter.hairStyle || "Short";
-
-let selectedHairColor = currentCharacter.hairColor || "#21150f";
-let hairMaterial = new THREE.MeshStandardMaterial({
-    color: selectedHairColor,
-    roughness: 0.8
-});
-
-/* Eyes */
-
-part(new THREE.SphereGeometry(0.09,24,24),
-eyeWhite,-0.18,1.88,0.40);
-
-part(new THREE.SphereGeometry(0.09,24,24),
-eyeWhite,0.18,1.88,0.40);
-
-part(new THREE.SphereGeometry(0.045,20,20),
-iris,-0.18,1.88,0.48);
-
-part(new THREE.SphereGeometry(0.045,20,20),
-iris,0.18,1.88,0.48);
-
-part(new THREE.SphereGeometry(0.022,16,16),
-black,-0.18,1.88,0.515);
-
-part(new THREE.SphereGeometry(0.022,16,16),
-black,0.18,1.88,0.515);
-
-/* Eyebrows */
-
-let browMaterial = hairMaterial;
-
-part(new THREE.BoxGeometry(0.18,0.045,0.06),
-browMaterial,-0.18,2.02,0.43);
-
-part(new THREE.BoxGeometry(0.18,0.045,0.06),
-browMaterial,0.18,2.02,0.43);
-
-/* Nose */
-
-part(new THREE.SphereGeometry(0.075,20,20),
-skin,0,1.68,0.48);
-
-/* Mouth */
-
-let mouthMaterial = new THREE.MeshStandardMaterial({
-    color: 0x8b3545
-});
-
-part(new THREE.BoxGeometry(0.19,0.035,0.035),
-mouthMaterial,0,1.57,0.43);
-
-/* Ears */
-
-part(new THREE.SphereGeometry(0.10,20,20),
-skin,-0.46,1.75,0);
-
-part(new THREE.SphereGeometry(0.10,20,20),
-skin,0.46,1.75,0);
-
-/* HAIR STYLE */
-
-if(selectedHairStyle !== "Bald"){
-
-    // Hair Cap
-    part(
-        new THREE.SphereGeometry(
-            0.49,32,24,0,Math.PI*2,0,Math.PI/2
-        ),
-        hairMaterial,0,1.98,0
-    );
-
-    // Long Hair
-    if(selectedHairStyle === "Long"){
-
-        part(
-            new THREE.CylinderGeometry(0.13,0.13,1.0,20),
-            hairMaterial,-0.43,1.45,0
-        );
-
-        part(
-            new THREE.CylinderGeometry(0.13,0.13,1.0,20),
-            hairMaterial,0.43,1.45,0
-        );
-    }
-
-    // Curly Hair
-    if(selectedHairStyle === "Curly"){
-
-        for(let i=0;i<12;i++){
-
-            let angle = (i/12)*Math.PI*2;
-
-            let x = Math.cos(angle)*0.32;
-            let z = Math.sin(angle)*0.32;
-
-            part(
-                new THREE.SphereGeometry(0.15,20,20),
-                hairMaterial,x,2.10,z
-            );
-        }
-    }
-}
-
-threeScene.add(threeCharacter);
-
-threeRotation = 0;
-threeZoom = 1;
-
-function animate(){
-if(!threeRenderer)return;
-
-requestAnimationFrame(animate);
-if(autoRotate){
-    threeRotation += 0.01;
-}
-threeCharacter.rotation.y = threeRotation;
-
-threeCamera.position.z = 6/threeZoom;
-
-threeRenderer.render(threeScene,threeCamera);
-}
-
-animate();
-
-document.getElementById("threeDStatus").textContent =
-"3D Character Ready";
-}
-
-function close3DViewer(){
-document.getElementById("threeDViewer").classList.remove("active");
-}
-
-function rotate3D(direction){
-threeRotation += direction*0.25;
-}
-
-function zoom3D(direction){
-threeZoom = Math.max(0.6,Math.min(2,threeZoom+direction*0.15));
-}
-
-function toggleAutoRotate(){
-    autoRotate = !autoRotate;
-
-    document.getElementById("autoRotateBtn").textContent =
-    autoRotate ? "🔄 Auto Rotate: ON" : "🔄 Auto Rotate: OFF";
-}
-
-function set3DView(view){
-
-    if(view === "front"){
-        threeRotation = 0;
-    }
-
-    if(view === "side"){
-        threeRotation = Math.PI / 2;
-    }
-
-    if(view === "back"){
-        threeRotation = Math.PI;
-    }
-}
-
-function reset3DView(){
-    threeRotation = 0;
-    threeZoom = 1;
-}
-
-function openFullscreenPreview(i){
-
-let c = characters[i];
-
-if(!c){
-alert("Character not found!");
-return;
-}
-
-document.getElementById("fullscreenCharacterDetails").innerHTML = `
-
-<img src="${c.photo || 'https://placehold.co/600x700/202b43/ffffff?text=Character'}">
-
-<div class="preview-info">
-
-<h2>${escapeHTML(c.name)}</h2>
-
-<p><b>Age:</b> ${c.age}+</p>
-<p><b>Design:</b> ${escapeHTML(c.style)}</p>
-<p><b>Content:</b> ${escapeHTML(c.type)}</p>
-<p><b>Hair:</b> ${escapeHTML(c.hairColor)}</p>
-<p><b>Eyes:</b> ${escapeHTML(c.eyeColor)}</p>
-<p><b>Body:</b> ${escapeHTML(c.bodyType)}</p>
-<p><b>Outfit Style:</b> ${escapeHTML(c.outfitStyle)}</p>
-<p><b>Personality:</b> ${escapeHTML(c.personality)}</p>
-<p><b>Appearance:</b> ${escapeHTML(c.appearance)}</p>
-<p><b>Outfit:</b> ${escapeHTML(c.outfit)}</p>
-
-<div class="preview-actions">
-<button onclick="editCharacter(${i}); closeFullscreenPreview();">
-✏️ Edit
-</button>
-</div>
-
-</div>
-`;
-
-document.getElementById("fullscreenPreview").classList.add("active");
-
-}
-
-function closeFullscreenPreview(){
-document.getElementById("fullscreenPreview").classList.remove("active");
-}
-
-function previewGalleryCharacter(i){
-let c=galleryCharacters[i];
-
-let box=document.getElementById("popupDetails");
-
-box.innerHTML=`
-<img src="${c.photo||'https://placehold.co/400x300/202b43/ffffff?text=Character'}">
-
-<h2>${escapeHTML(c.name)}</h2>
-
-<p>Age: ${c.age}+</p>
-<p>Style: ${escapeHTML(c.style)}</p>
-<p>Personality: ${escapeHTML(c.personality)}</p>
-<p>Appearance: ${escapeHTML(c.appearance)}</p>
-<p>Outfit: ${escapeHTML(c.outfit)}</p>
-<button onclick="addGalleryCharacter(${i}); closeCharacterPopup();">
-❤️ Add to My Characters
-</button>
-`;
-
-document.getElementById("characterPopup").style.display="flex";
-}
-
-function closeCharacterPopup(){
-document.getElementById("characterPopup").style.display="none";
-}
-function addGalleryCharacter(i){
-let c=galleryCharacters[i];
-
-let newCharacter={
-id:Date.now(),
-name:c.name,
-age:c.age,
-style:c.style,
-type:"Normal",
-photo:"",
-personality:c.personality,
-appearance:c.appearance,
-outfit:c.outfit
+request.onsuccess = function(e){
+ db = e.target.result;
+ showMedia();
 };
 
-characters.push(newCharacter);
-
-save();
-render();
-
-alert(c.name+" added to My Characters!");
-
-show("characters");
-}
-
-
-function render(){
-let box=document.getElementById("list");
-box.innerHTML="";
-
-let select=document.getElementById("chatCharacter");
-select.innerHTML="";
-
-characters.forEach((c,i)=>{
-let card=document.createElement("div");
-card.className="card character-profile-card";
-
-card.innerHTML=`
-<h3>${escapeHTML(c.name)}</h3>
-<img src="${c.photo||'data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22300%22 height=%22200%22%3E%3Crect width=%22100%25%22 height=%22100%25%22 fill=%22%23202b43%22/%3E%3C/svg%3E'}" alt="Character">
-<p>Age: ${c.age}+</p>
-<p>${escapeHTML(c.style)} | ${escapeHTML(c.type)}</p>
-<p>Hair Color: ${escapeHTML(c.hairColor||"Not set")}</p>
-<p>Eye Color: ${escapeHTML(c.eyeColor||"Not set")}</p>
-<p>Body Type: ${escapeHTML(c.bodyType||"Not set")}</p>
-<p>Outfit Style: ${escapeHTML(c.outfitStyle||"Not set")}</p>
-<p>Personality: ${escapeHTML(c.personality)}</p>
-<p>Appearance: ${escapeHTML(c.appearance)}</p>
-<p>Outfit: ${escapeHTML(c.outfit)}</p>
-
-<button onclick="openFullscreenPreview(${i})">
-👁️ View Fullscreen
-</button>
-
-<button onclick="open3DViewer(${i})">
-🎮 Open 3D Viewer
-</button>
-
-<button onclick="editCharacter(${i})">
-✏️ Edit
-</button>
-
-<button onclick="deleteCharacter(${i})">
-🗑️ Delete
-</button>
-
-`;
-
-box.appendChild(card);
-
-let option=document.createElement("option");
-option.value=c.id;
-option.textContent=c.name;
-select.appendChild(option);
-});
-}
-
-
-function escapeHTML(s){
-return String(s||"").replace(/[&<>"']/g,m=>({
-"&":"&amp;","<":"&lt;",">":"&gt;",
-'"':"&quot;","'":"&#39;"
-}[m]));
-}
-
-function deleteCharacter(i){
-if(confirm("Delete this character?")){
-characters.splice(i,1);
-save();render();
-}
-}
-function editCharacter(i){
-let c=characters[i];
-editingCharacterIndex = i;
-document.getElementById("name").value=c.name;
-document.getElementById("age").value=c.age;
-document.getElementById("style").value=c.style;
-document.getElementById("type").value=c.type;
-document.getElementById("hair").value=c.hairColor;
-document.getElementById("eyes").value=c.eyeColor;
-document.getElementById("bodyType").value=c.bodyType;
-document.getElementById("outfitStyle").value=c.outfitStyle;
-document.getElementById("personality").value=c.personality;
-document.getElementById("characterDescription").value=c.appearance;
-document.getElementById("outfit").value=c.outfit;
-
-show("create");
-}
-function saveNote(){
-let text=document.getElementById("chatText").value.trim();
-if(!text)return alert("Write a note first");
-notes.push({
-character:document.getElementById("chatCharacter").value,
-text
-});
-save();
-document.getElementById("chatText").value="";
-renderNotes();
-}
-
-function renderNotes(){
-let box=document.getElementById("notes");
-box.innerHTML="";
-notes.forEach(n=>{
-let p=document.createElement("p");
-p.className="card";
-p.textContent=n.text;
-box.appendChild(p);
-});
-}
-
-
-let mediaDB;
-
-function openMediaDB(){
-return new Promise((resolve,reject)=>{
-let request=indexedDB.open("AllyMediaDB",1);
-
-request.onupgradeneeded=()=>{
-let db=request.result;
-if(!db.objectStoreNames.contains("media")){
-db.createObjectStore("media",{keyPath:"id",autoIncrement:true});
-}
+request.onerror = function(){
+ alert("Media database could not be opened.");
 };
 
-request.onsuccess=()=>{
-mediaDB=request.result;
-resolve(mediaDB);
-};
+function addMedia(){
+ if(!db){
+  alert("Database is loading. Try again.");
+  return;
+ }
 
-request.onerror=()=>reject(request.error);
-});
+ const file = document.getElementById("mediaFile").files[0];
+ if(!file){
+  alert("Choose an audio or video file first.");
+  return;
+ }
+
+ const name = document.getElementById("mediaName").value.trim() || file.name;
+ const tx = db.transaction("media","readwrite");
+ tx.objectStore("media").add({
+  name:name,
+  file:file,
+  type:file.type,
+  date:Date.now()
+ });
+
+ tx.oncomplete = function(){
+  document.getElementById("mediaFile").value = "";
+  document.getElementById("mediaName").value = "";
+  showMedia();
+  alert("Media saved!");
+ };
 }
 
-async function addMedia(){
-try{
-let file=document.getElementById("mediaFile").files[0];
-if(!file)return alert("Select a file first");
+function showMedia(){
+ if(!db) return;
 
-let limit=file.type.startsWith("video/")?100*1024*1024:
-file.type.startsWith("audio/")?50*1024*1024:5*1024*1024;
+ const search = (document.getElementById("mediaSearch").value || "").toLowerCase();
+ const box = document.getElementById("mediaList");
+ box.innerHTML = "";
 
-if(file.size>limit)return alert("File size limit exceeded!");
+ const tx = db.transaction("media","readonly");
+ tx.objectStore("media").getAll().onsuccess = function(e){
+  currentMedia = e.target.result;
 
-let db=mediaDB||await openMediaDB();
+  currentMedia.filter(m => m.name.toLowerCase().includes(search))
+  .forEach(m => {
+   const card = document.createElement("div");
+   card.className = "character-card";
 
-let transaction=db.transaction("media","readwrite");
+   const title = document.createElement("p");
+   title.textContent = m.name;
 
-transaction.objectStore("media").add({
-id:Date.now().toString()+Math.random().toString(36).slice(2),
-name:document.getElementById("mediaTitle").value||file.name,
-type:file.type,
-data:file
-});
+   const player = document.createElement(m.type.startsWith("video/") ? "video" : "audio");
+   player.controls = true;
+   player.style.width = "100%";
+   player.style.maxHeight = "220px";
+   player.src = URL.createObjectURL(m.file);
 
-transaction.oncomplete=()=>{
-document.getElementById("mediaTitle").value="";
-document.getElementById("mediaFile").value="";
-renderMedia();
-alert("Media saved successfully!");
-};
+   const rename = document.createElement("button");
+   rename.textContent = "Rename";
+   rename.onclick = () => renameMedia(m.id, m.name);
 
-transaction.onerror=()=>alert("Media save failed!");
-}catch(e){
-alert("Error: "+e.message);
-}
-}
+   const del = document.createElement("button");
+   del.textContent = "Delete";
+   del.style.background = "#a83250";
+   del.onclick = () => deleteMedia(m.id);
 
-
-
-async function renderMedia(){
-let box=document.getElementById("mediaList");
-box.innerHTML="";
-
-try{
-let db=mediaDB||await openMediaDB();
-
-let tx=db.transaction("media","readonly");
-let request=tx.objectStore("media").getAll();
-
-request.onsuccess=()=>{
-let search=(document.getElementById("mediaSearch")?.value||"").toLowerCase().trim();
-
-let results=request.result.filter(m=>
-String(m.name||"").toLowerCase().includes(search)
-);
-
-box.innerHTML="";
-
-if(results.length===0){
-box.innerHTML="<p>No media files found!</p>";
-return;
+   card.append(title, player, rename, del);
+   box.appendChild(card);
+  });
+ };
 }
 
-results.forEach(m=>{
-let div=document.createElement("div");
-div.className="card";
+function renameMedia(id, oldName){
+ const newName = prompt("Enter new media name:", oldName);
+ if(!newName || !newName.trim()) return;
 
-let title=document.createElement("p");
-title.textContent=m.name;
-
-let player=document.createElement(
-m.type.startsWith("video/")?"video":"audio"
-);
-
-player.src=URL.createObjectURL(m.data);
-player.controls=true;
-player.style.width="100%";
-
-let rename=document.createElement("button");
-rename.textContent="Rename";
-
-rename.onclick=async()=>{
-let newName=prompt("Enter new media name:",m.name);
-if(newName===null)return;
-newName=newName.trim();
-if(!newName)return alert("Name cannot be empty!");
-
-let db=mediaDB||await openMediaDB();
-let tx=db.transaction("media","readwrite");
-tx.objectStore("media").put({...m,name:newName});
-
-tx.oncomplete=()=>{
-renderMedia();
-alert("Media renamed successfully!");
-};
-};
-
-let del=document.createElement("button");
-del.textContent="Delete";
-
-del.onclick=async()=>{
-if(!confirm("Delete this media?"))return;
-
-let db=mediaDB||await openMediaDB();
-let tx=db.transaction("media","readwrite");
-tx.objectStore("media").delete(m.id);
-
-tx.oncomplete=()=>{
-renderMedia();
-alert("Media deleted successfully!");
-};
-};
-
-div.append(title,player,rename,del);
-box.appendChild(div);
-});
-};
-
-request.onerror=()=>{
-box.innerHTML="<p>Error loading media!</p>";
-};
-
-}catch(error){
-console.error(error);
-box.innerHTML="<p>Database error!</p>";
-}
+ const tx = db.transaction("media","readwrite");
+ const store = tx.objectStore("media");
+ store.get(id).onsuccess = function(e){
+  const item = e.target.result;
+  if(!item) return;
+  item.name = newName.trim();
+  store.put(item);
+ };
+ tx.oncomplete = showMedia;
 }
 
- load();
+function deleteMedia(id){
+ if(!confirm("Delete this media?")) return;
+ const tx = db.transaction("media","readwrite");
+ tx.objectStore("media").delete(id);
+ tx.oncomplete = showMedia;
+}
+
+/* BACKUP */
+
+function exportData(){
+ const data = {
+  characters:characters,
+  notes:document.getElementById("notes").value
+ };
+ const blob = new Blob([JSON.stringify(data,null,2)], {type:"application/json"});
+ const url = URL.createObjectURL(blob);
+ const a = document.createElement("a");
+ a.href = url;
+ a.download = "AllyStudioBackup.json";
+ a.click();
+ URL.revokeObjectURL(url);
+}
+
+function importData(){
+ const file = document.getElementById("backupFile").files[0];
+ if(!file){
+  alert("Choose a backup file first.");
+  return;
+ }
+
+ const reader = new FileReader();
+ reader.onload = function(){
+  try{
+   const data = JSON.parse(reader.result);
+   if(!Array.isArray(data.characters)) throw new Error("Invalid backup");
+
+   characters = data.characters;
+   saveCharacters();
+
+   document.getElementById("notes").value = data.notes || "";
+   localStorage.setItem("allyNotes", data.notes || "");
+
+   showGallery();
+   alert("Backup restored!");
+  }catch(err){
+   alert("Invalid backup file.");
+  }
+ };
+ reader.readAsText(file);
+}
+
+/* STARTUP */
+
+document.getElementById("notes").value =
+ localStorage.getItem("allyNotes") || "";
+
+showGallery();
 </script>
- 
-<!-- Fullscreen Character Preview -->
-
-<div id="fullscreenPreview" class="fullscreen-preview">
-
-<button onclick="closeFullscreenPreview()">
-✖ Close Preview
-</button>
-
-<div id="fullscreenCharacterDetails"></div>
-
-</div>
-
 </body>
 </html>
-
